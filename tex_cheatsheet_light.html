@@ -111,9 +111,17 @@ latexmk -C</div><div class="cd">-c は aux/log など中間物のみ、-C は生
 <div class="sec sB"><b>B</b>文書クラスとプリアンブル</div>
 <div class="card cB"><div class="ct">文書の体裁 [jlreq] ★推奨</div><div class="cc">\documentclass[uplatex,dvipdfmx,%
   paper=a4,fontsize=11pt]{jlreq}</div><div class="cg"><span>paper=a4</span><span>fontsize=11pt</span><span>tate</span><span>line_length=40zw</span><span>number_of_lines=35</span></div><div class="cd">本シートの既定クラス。JLReq 準拠で、版面を字数・行数で直接指定できる</div></div>
+<div class="card cB"><div class="ct">行送り・字詰めの指定</div><div class="cc">\documentclass[uplatex,dvipdfmx,%
+  paper=a4,fontsize=11pt,%
+  line_length=40zw,%
+  number_of_lines=35,%
+  baselineskip=20pt]{jlreq}
+\usepackage{setspace}
+\onehalfspacing    ← 1.5 行送り
+\doublespacing     ← 2 行送り</div><div class="cd">「40 字 × 35 行」「1.5 行送り」といった指定はここで合わせる。jlreq は版面を字数・行数で直接指定でき、baselineskip が行送り。setspace はクラスを選ばない</div></div>
 <div class="card cB"><div class="ct">他の選択肢 [jsarticle / ujarticle]</div><div class="cc">\documentclass[uplatex,dvipdfmx,%
   a4paper,11pt]{jsarticle}
-\documentclass[dvipdfmx,a4paper]{ujarticle}</div><div class="cd">他人のテンプレート用。jsarticle は長年の定番。uj* 系（ujreport / ujbook / utarticle）は upLaTeX 専用なので uplatex 不要</div></div>
+\documentclass[dvipdfmx,a4paper]{ujarticle}</div><div class="cd">他人のテンプレート用。jsarticle は長年の定番。uj* 系（ujreport / ujbook / utarticle）は upLaTeX 専用なので、クラスオプションの uplatex は書かなくてよい（コンパイルは uplatex コマンドのまま）</div></div>
 <div class="card cB"><div class="ct">クラスオプション</div><div class="cc">twocolumn  titlepage  landscape
 draft  fleqn  leqno</div><div class="cd">2段組／表題別ページ／横置き／下書き／数式左寄せ／式番号左</div></div>
 <div class="card cB"><div class="ct">dvipdfmx はクラスへ</div><div class="cc">\documentclass[uplatex,dvipdfmx,...]{jlreq}</div><div class="cd">クラスに書くと graphicx/xcolor/hyperref へ伝播。ドライバ不一致事故を防ぐ</div></div>
@@ -131,8 +139,18 @@ draft  fleqn  leqno</div><div class="cd">2段組／表題別ページ／横置�
 \bm{x}</div><div class="cd">数式の太字斜体（ベクトル表記）</div></div>
 <div class="card cB"><div class="ct">リンク・しおり [hyperref + pxjahyper]</div><div class="cc">\usepackage{hyperref}
 \usepackage{pxjahyper}</div><div class="cd">PDF のリンク・しおり。pxjahyper が和文しおりの文字化けを防ぐ</div></div>
+<div class="card cB"><div class="ct">リンクの見た目 [hyperref]</div><div class="cc">\hypersetup{
+  hidelinks,        % 枠も色も付けない
+  % colorlinks=true, linkcolor=blue,
+  pdftitle={題名}, pdfauthor={著者}}</div><div class="cd">既定では赤い枠が付き、そのまま印刷に出る。提出用の PDF は hidelinks、画面で読ませるなら colorlinks。pdftitle などは PDF の文書情報になる</div></div>
 <div class="card cB"><div class="ct">URL の折り返し [url]</div><div class="cc">\usepackage{url}
 \url{https://example.com/}</div><div class="cd">長い URL を折り返し付きで組む</div></div>
+<div class="card cB"><div class="ct">欧文フォントを変える</div><div class="cc">\usepackage{newtxtext,newtxmath}  % Times 系
+\usepackage{lmodern}              % 既定の CM を改良</div><div class="cd">指定が無ければ既定（Computer Modern）のままでよい。数式も揃えるなら newtxmath まで。和文フォントは dvipdfmx 側の設定で決まる</div></div>
+<div class="card cB"><div class="ct">段組 [multicol]</div><div class="cc">\usepackage{multicol}
+\begin{multicols}{2}
+  本文…
+\end{multicols}</div><div class="cd">文書全体なら twocolumn クラスオプション。multicol は途中の一部だけ段組にでき、段の高さも自動で揃う</div></div>
 <div class="card cB"><div class="ct">その他の定番パッケージ</div><div class="cg"><span>booktabs</span><span>multirow</span><span>array</span><span>tabularx</span><span>enumitem</span><span>caption</span><span>subcaption</span><span>listings</span><span>jvlisting</span><span>siunitx</span><span>cleveref</span><span>otf</span></div><div class="cd">\usepackage で読むだけ。使い方は E（箇条書き）・F（数式）・G（図・表）・H（コード・和文）の各カードを参照</div></div>
 <div class="sec sC"><b>C</b>文書構造と見出し</div>
 <div class="card cC"><div class="ct">表題</div><div class="cc">\title{題名}  \author{著者}
@@ -146,15 +164,35 @@ draft  fleqn  leqno</div><div class="cd">2段組／表題別ページ／横置�
 \listoftables</div><div class="cd">反映には 2 回コンパイルが必要</div></div>
 <div class="card cC"><div class="ct">見出し階層</div><div class="cc">\part  \chapter  \section
 \subsection  \subsubsection  \paragraph</div><div class="cd">\chapter は book / report 系のみ（article にはない）</div></div>
+<div class="card cC"><div class="ct">見出しの体裁を変える [jlreq]</div><div class="cc">\ModifyHeading{section}{
+  font={\sffamily\Large\bfseries},
+  format={#1 #2},
+  after_space=1zw}</div><div class="cd">jlreq 専用。#1 が番号、#2 が見出し名。書体・並べ方・前後の空きを指定する。jsarticle 系なら titlesec パッケージ</div></div>
 <div class="card cC"><div class="ct">番号なし見出し</div><div class="cc">\section*{謝辞}</div><div class="cd">番号を振らず目次にも載せない</div></div>
 <div class="card cC"><div class="ct">目次用の短い見出し</div><div class="cc">\section[短い名]{本文に出る長い見出し}</div><div class="cd">目次・柱には [ ] の方が使われる</div></div>
 <div class="card cC"><div class="ct">付録</div><div class="cc">\appendix</div><div class="cd">以降の \section 番号が A, B, C… になる</div></div>
 <div class="card cC"><div class="ct">改ページ</div><div class="cc">\newpage
 \clearpage</div><div class="cd">\clearpage は未出力の図表を吐き出してから改ページ</div></div>
+<div class="card cC"><div class="ct">ページ番号と柱</div><div class="cc">\pagestyle{plain}        % 番号だけ
+\thispagestyle{empty}    % このページだけ番号なし
+\pagenumbering{roman}    % i, ii, iii…
+\setcounter{page}{1}     % 番号を振り直す</div><div class="cd">表紙や目次で使う。\pagestyle{headings} で柱（ヘッダ）が出る。細かく作り込むなら fancyhdr</div></div>
 <div class="card cC"><div class="ct">番号・目次の深さ</div><div class="cc">\setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}</div><div class="cd">何段目の見出しまで番号を振るか／目次に載せるか</div></div>
-<div class="card cC"><div class="ct">コメント</div><div class="cc">% これはコメント
-行末に % を置くと…</div><div class="cd">行末 % は改行由来の余計な空白を消すのに使う</div></div>
+</div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>1 / 5</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
+<div class="grid">
+<div class="sec sC"><b>C</b>文書構造と見出し（続き）</div>
+<div class="card cC"><div class="ct">コメント</div><div class="cc">% 行まるごとのコメント
+ab%
+cd          ← 「abcd」（% が無いと「ab cd」）</div><div class="cd">% 以降は行末まで無視される。行末の % は改行由来の余計な空白を消すのに使う（長い命令を途中で折り返すとき）</div></div>
+<div class="card cC"><div class="ct">ファイルを分けて書く</div><div class="cc">% main.tex
+\input{setting}      ← そのまま流す
+\include{chap1}      ← 改ページ付き
+\includeonly{chap2}  ← 一部だけ組む</div><div class="cd">長い文書は章ごとのファイルに分ける。引数は拡張子なし。\include は章の単位向き。\includeonly の間も、他の章のページ番号と相互参照は .aux から保たれる</div></div>
 <div class="sec sD"><b>D</b>文字装飾・段落・特殊文字</div>
 <div class="card cD"><div class="ct">欧文書体（命令形）</div><div class="cg"><span>\textbf{}</span><span>\textit{}</span><span>\texttt{}</span><span>\textsf{}</span><span>\textrm{}</span><span>\textsc{}</span><span>\emph{}</span><span>\underline{}</span></div><div class="cd">太字／斜体／等幅／サンセリフ／ローマン／スモールキャップ／強調／下線</div></div>
 <div class="card cD"><div class="ct">和文書体</div><div class="cc">\textgt{ゴシック}
@@ -179,18 +217,13 @@ A \&amp; B      % 表の中の &amp; は列区切り</div><div class="cd">% の�
 \path{~/work/data_1.csv}
 \verb|data_1.csv|</div><div class="cd">url パッケージ。_ ~ # % を含む文字列をエスケープせず書ける。\verb の区切りは { } 以外の記号</div></div>
 <div class="card cD"><div class="ct">引用符とダッシュ</div><div class="cc">`シングル'    ``ダブル''
--  --  ---</div><div class="cd">欧文の引用符は開きがバッククォート。" の直打ちは使わない。- は連字符、-- は範囲、--- はダッシュ</div></div></div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>1 / 4</span></div>
-</div>
-<div class="page">
-<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
-<div class="grid">
-<div class="sec sD"><b>D</b>文字装飾・段落・特殊文字（続き）</div>
+-  --  ---</div><div class="cd">欧文の引用符は開きがバッククォート。" の直打ちは使わない。- は語をつなぐハイフン、-- は範囲（en ダッシュ、1--5）、--- は文中の挿入（em ダッシュ）</div></div>
 <div class="card cD"><div class="ct">本文で使う記号</div><div class="sy"><span><i>|</i><em>\textbar</em></span><span><i>&lt;</i><em>\textless</em></span><span><i>&gt;</i><em>\textgreater</em></span><span><i>•</i><em>\textbullet</em></span><span><i>…</i><em>\ldots</em></span><span><i>§</i><em>\S</em></span><span><i>¶</i><em>\P</em></span><span><i>†</i><em>\dag</em></span><span><i>‡</i><em>\ddag</em></span><span><i>©</i><em>\copyright</em></span><span><i>®</i><em>\textregistered</em></span><span><i>™</i><em>\texttrademark</em></span><span><i>°</i><em>\textdegree</em></span><span><i>±</i><em>\textpm</em></span><span><i>×</i><em>\texttimes</em></span><span><i>÷</i><em>\textdiv</em></span><span><i>€</i><em>\texteuro</em></span><span><i>¥</i><em>\textyen</em></span><span><i>‰</i><em>\textperthousand</em></span></div><div class="cd">数式モードに入らずに出せる。± × ÷ は数式なら \pm \times \div</div></div>
 <div class="card cD"><div class="ct">アクセント付きの欧文字</div><div class="cc">é ü ñ ç ß     ← そのまま書ける
 \'e  \"u  \~n  \c{c}  \ss</div><div class="cd">upLaTeX は UTF-8 がそのまま通る。コマンド形は古い環境やログを読むときの保険</div></div>
-<div class="card cD"><div class="ct">行頭の [ ] に注意</div><div class="cc">\\ {[}1{]} …
-\item[{[注]}]</div><div class="cd">\\ や \item の直後の [ ] はオプション扱いになる。{ } で囲むと文字として出る</div></div>
+<div class="card cD"><div class="ct">行頭の [ ] に注意</div><div class="cc">\\ [注] 本文        ← [注] が \\ のオプション扱い
+\\ {[}注{]} 本文    ← { } で囲めば文字として出る
+\item[{[注]}]</div><div class="cd">\\ や \item の直後の [ ] はオプションと解釈される。文字として出したい [ ] は { } で囲む</div></div>
 <div class="card cD"><div class="ct">全角文字の落とし穴</div><div class="cc">全角スペース　全角英数ＡＢＣ
 〜（U+301C / U+FF5E）  −（U+2212）</div><div class="cd">和文の中では見分けにくいが、妙な空き・数式のエラー・コードの不一致の原因になる</div></div>
 <div class="sec sE"><b>E</b>箇条書き</div>
@@ -199,7 +232,10 @@ enumerate（番号）  description（語句）</div><div class="cd">記号／番
 <div class="card cE"><div class="ct">項目とラベル</div><div class="cc">\item 本文
 \item[→] 本文
 \item[用語] 説明</div><div class="cd">[ ] でラベルを上書き。description では見出し語になる</div></div>
-<div class="card cE"><div class="ct">ネスト</div><div class="cc">入れ子は 4 段階まで</div><div class="cd">記号・番号は段ごとに自動で変化（•／–／*／· と 1. (a) i. A.）</div></div>
+<div class="card cE"><div class="ct">ネスト</div><div class="cc">\begin{itemize}
+  \item 親
+  \begin{itemize} \item 子 \end{itemize}
+\end{itemize}</div><div class="cd">入れ子は 4 段階まで。記号・番号は段ごとに自動で変化（•／–／*／· と 1. (a) i. A.）</div></div>
 <div class="card cE"><div class="ct">enumitem で書式指定</div><div class="cc">\begin{enumerate}[label=(\arabic*),%
   leftmargin=*, itemsep=0pt, topsep=0pt]</div><div class="cd">ラベル書式と上下左右の空きをその場で指定</div></div>
 <div class="card cE"><div class="ct">ラベル書式</div><div class="cc">label=\alph*   label=\Roman*   label=\arabic*</div><div class="cd">a,b,c ／ I,II,III ／ 1,2,3。* がカウンタの位置</div></div>
@@ -224,6 +260,13 @@ noitemsep</div><div class="cd">nosep は項目間と前後の空きを全部ゼ�
 \end{align}</div><div class="cd">&amp; の位置で縦に揃う。align* は番号なし</div></div>
 <div class="card cF"><div class="ct">複数行（その他）</div><div class="cc">gather   multline
 split   aligned</div><div class="cd">中央揃え／長い式を分割／1 つの番号で複数行／部分揃え。後の 2 つは equation の中で使う</div></div>
+</div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>2 / 5</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
+<div class="grid">
+<div class="sec sF"><b>F</b>数式（続き）</div>
 <div class="card cF"><div class="ct">場合分け</div><div class="cc">\begin{cases}
   1 &amp; (x&gt;0) \\
   0 &amp; (x\le 0)
@@ -252,7 +295,8 @@ Vmatrix‖ ‖  matrix(括弧なし)  array</div><div class="cd">array だけ列
 <div class="card cF"><div class="ct">単位（siunitx v3）</div><div class="cc">\num{1.2e3}
 \unit{\kilo\gram}
 \qty{9.8}{\meter\per\second\squared}
-\qtyrange{10}{20}{\celsius}</div><div class="cd">数値と単位の間を自動で正しく空ける。旧 \SI \si も互換で動くが新記法を推奨</div></div>
+\qtyrange{10}{20}{\celsius}
+\sisetup{range-phrase={〜}}</div><div class="cd">数値と単位の間を自動で正しく空ける。旧 \SI \si も互換で動くが新記法を推奨。\qtyrange の区切りは既定が英語の to なので、和文では range-phrase を指定する</div></div>
 <div class="sec sG"><b>G</b>図・表</div>
 <div class="card cG"><div class="ct">[図] 図の基本形</div><div class="cc">\begin{figure}[htbp]
   \centering
@@ -261,15 +305,12 @@ Vmatrix‖ ‖  matrix(括弧なし)  array</div><div class="cd">array だけ列
 \end{figure}</div><div class="cd">\label は必ず \caption の後に置く</div></div>
 <div class="card cG"><div class="ct">配置指定</div><div class="cc">h（ここ）  t（上）  b（下）
 p（独立ページ）  !（制約緩和）</div><div class="cd">[H]（絶対ここ）は float パッケージが必要</div></div>
+<div class="card cG"><div class="ct">図表が思った位置に出ない</div><div class="cc">\usepackage{float}     \begin{figure}[H]
+\usepackage{placeins}  \FloatBarrier
+\clearpage</div><div class="cd">figure / table は「浮動体」で、収まる場所まで後ろへ流れる。[H] はその場に固定、\FloatBarrier はここより後ろへ流さない、\clearpage は溜まった図表を全部出す</div></div>
 <div class="card cG"><div class="ct">[図] includegraphics オプション</div><div class="cc">width=   height=   scale=   angle=
 trim=10 20 10 20, clip
-keepaspectratio</div><div class="cd">trim は左下右上の順に切り取り。clip を付けないと効かない</div></div></div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>2 / 4</span></div>
-</div>
-<div class="page">
-<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
-<div class="grid">
-<div class="sec sG"><b>G</b>図・表（続き）</div>
+keepaspectratio</div><div class="cd">trim は左下右上の順に切り取り。clip を付けないと効かない</div></div>
 <div class="card cG"><div class="ct">幅の基準</div><div class="cc">\linewidth   \textwidth   \columnwidth</div><div class="cd">2 段組や minipage の中では \linewidth が安全</div></div>
 <div class="card cG"><div class="ct">[図] 画像の探索パス</div><div class="cc">\graphicspath{{./figs/}}</div><div class="cd">末尾のスラッシュと二重波括弧に注意</div></div>
 <div class="card cG"><div class="ct">[図] dvipdfmx で使える画像</div><div class="cc">PDF / EPS / JPEG / PNG</div><div class="cd">ベクタは PDF 推奨。拡張子は省略しても良い</div></div>
@@ -295,6 +336,22 @@ keepaspectratio</div><div class="cd">trim は左下右上の順に切り取り�
 <div class="card cG"><div class="ct">[表] 幅を指定する表</div><div class="cc">\begin{tabularx}{\linewidth}{lXr}
   … 
 \end{tabularx}</div><div class="cd">X 列が残り幅を自動で吸収する</div></div>
+</div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>3 / 5</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
+<div class="grid">
+<div class="sec sG"><b>G</b>図・表（続き）</div>
+<div class="card cG"><div class="ct">[表] ページをまたぐ表 [longtable]</div><div class="cc">\begin{longtable}{lcr}
+\caption{説明}\label{tab:x} \\
+\toprule 見出し \\ \midrule
+\endfirsthead
+\toprule 見出し \\ \midrule
+\endhead
+\bottomrule \endfoot
+A &amp; B &amp; C \\
+\end{longtable}</div><div class="cd">table 環境には入れない（浮動体ではない）。\endfirsthead と \endhead で各ページの見出しを繰り返す。幅も自動にしたいなら ltablex</div></div>
 <div class="card cG"><div class="ct">[表] 数値を小数点で揃える</div><div class="cc">\begin{tabular}{l S[table-format=2.3]}
   試料 &amp; {質量 [g]} \\
   A &amp; 12.345 \\  B &amp; 7.2 \\
@@ -304,9 +361,11 @@ keepaspectratio</div><div class="cd">trim は左下右上の順に切り取り�
 \eqref{eq:x}   \pageref{}   \autoref{}</div><div class="cd">\eqref は括弧付きの式番号、\autoref は「図 3」のように種別付き</div></div>
 <div class="card cH"><div class="ct">ラベル命名の作法</div><div class="cc">sec:   fig:   tab:   eq:</div><div class="cd">接頭辞で種別が分かるようにする</div></div>
 <div class="card cH"><div class="ct">種別付きで参照する [cleveref]</div><div class="cc">\usepackage{cleveref}   % hyperref の後
+\crefname{equation}{式}{式}
 \crefname{figure}{図}{図}
+\crefname{table}{表}{表}
 \creflabelformat{equation}{(#2#1#3)}
-\cref{fig:x}  →  図 3</div><div class="cd">\ref と違い「図 3」「式 (2)」のように種別ごと出す。和文では \crefname で名前を定義する</div></div>
+\cref{eq:x} → 式 (2)   \cref{fig:x} → 図 3</div><div class="cd">\ref と違い「図 3」「式 (2)」のように種別ごと出す。和文では種別ごとに \crefname を定義する。定義を忘れた種別は eq. (1) のように英語で出る</div></div>
 <div class="card cH"><div class="ct">参照が ?? になる</div><div class="cc">もう一度コンパイルする</div><div class="cd">1 回目は .aux に書き出すだけ。latexmk なら自動</div></div>
 <div class="card cH"><div class="ct">脚注</div><div class="cc">\footnote{注}
 \footnotemark + \footnotetext{注}</div><div class="cd">表や minipage の中では後者に分けると確実</div></div>
@@ -329,7 +388,7 @@ jalpha   jabbrv</div><div class="cd">junsrt は出現順に番号を振る。和
 \lstinputlisting{code.c}</div><div class="cd">直書きと外部ファイル読み込み</div></div>
 <div class="card cH"><div class="ct">日本語を含むコード</div><div class="cc">\usepackage{jvlisting}</div><div class="cd">listings 単体では和文が化ける。jvlisting は jlisting の後継</div></div>
 <div class="card cH"><div class="ct">文字コード</div><div class="cc">\usepackage[utf8]{inputenc}  ← 不要
-\usepackage[T1]{fontenc}     ← 不要</div><div class="cd">upLaTeX は内部 Unicode で UTF-8 がそのまま通る。pdfLaTeX 用のこれらを混ぜると壊れる</div></div>
+\usepackage[T1]{fontenc}     ← 不要</div><div class="cd">upLaTeX は内部 Unicode で UTF-8 がそのまま通る。この 2 行は pdfLaTeX 用で、書かなくてよい（TeX Live 2024 では書いても通るが、意味が無く事故のもと）</div></div>
 <div class="card cH"><div class="ct">和欧文間の空き</div><div class="cc">\xkanjiskip=.25zw plus 1pt minus 1pt
 \kanjiskip=0pt plus .1zw
 \inhibitglue</div><div class="cd">和文と欧文の間／和文同士の間の空き。最後は局所的に抑止</div></div>
@@ -344,6 +403,9 @@ jalpha   jabbrv</div><div class="cd">junsrt は出現順に番号を振る。和
 <div class="card cH"><div class="ct">Overfull \hbox</div><div class="cc">\sloppy    \-    \raggedright</div><div class="cd">行が右にはみ出す。単語間を緩める／分割位置を教える／右を揃えない</div></div>
 <div class="card cH"><div class="ct">Undefined control sequence</div><div class="cc">パッケージの読み込み漏れ
 綴り間違い</div><div class="cd">ログの行番号の直前を見る</div></div>
+<div class="card cH"><div class="ct">パッケージが見つからない</div><div class="cc">! LaTeX Error: File `xxx.sty&#x27; not found.
+kpsewhich xxx.sty        ← 入っているか確認
+sudo tlmgr install xxx   ← 入れる</div><div class="cd">TeX Live Manager で足りないパッケージを入れる。.sty 名とパッケージ名が違うことがある（jvlisting など）。共用環境では管理者に依頼する</div></div>
 <div class="card cH"><div class="ct">目次・図表番号が古い</div><div class="cc">latexmk main.tex</div><div class="cd">目次やページ番号は 2〜3 回回さないと揃わない。latexmk が必要回数を判断する</div></div>
 <div class="card cH"><div class="ct">画像が出ない・ずれる</div><div class="cc">ドライバ指定の不一致
 extractbb で .xbb を作る</div><div class="cd">dvipdfmx をクラスオプションで統一し、BB 不足を補う</div></div>
@@ -353,9 +415,14 @@ extractbb で .xbb を作る</div><div class="cd">dvipdfmx をクラスオプシ
 （その後に再コンパイル）</div><div class="cd">中間ファイルを全部消してやり直す</div></div>
 <div class="card cH"><div class="ct">引数なしマクロ</div><div class="cc">\newcommand{\R}{\mathbb{R}}</div><div class="cd">既存の名前と衝突するとエラーになる</div></div>
 <div class="card cH"><div class="ct">引数付きマクロ</div><div class="cc">\newcommand{\abs}[1]{\left|#1\right|}</div><div class="cd">[1] が引数の個数、#1 が 1 番目の引数</div></div>
+<div class="card cH"><div class="ct">環境を自作する</div><div class="cc">\newenvironment{point}[1]
+  {\begin{quote}\textgt{#1}\par}
+  {\end{quote}}
+\begin{point}{要点} 本文 \end{point}</div><div class="cd">{開始時}{終了時} の 2 つを書く。#1 が使えるのは開始側だけ。既存環境の上書きは \renewenvironment</div></div>
 <div class="card cH"><div class="ct">再定義と演算子定義</div><div class="cc">\renewcommand{\labelitemi}{\textbullet}
-\DeclareMathOperator{\argmax}{arg\,max}</div><div class="cd">既存命令の上書き／立体の新しい数式演算子</div></div></div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>3 / 4</span></div>
+\DeclareMathOperator{\argmax}{arg\,max}</div><div class="cd">既存命令の上書き／立体の新しい数式演算子</div></div>
+</div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>4 / 5</span></div>
 </div>
 <div class="page">
 <div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
@@ -412,7 +479,7 @@ X \sim N(\mu, \sigma^{2})
 x_12           → x_{12}
 \left( だけ    → \right) と対で</div><div class="cd">添字・べき乗は 2 文字以上なら必ず { }。\left と \right は必ず対にする（片側は \right.）</div></div>
 </div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>4 / 4</span></div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>5 / 5</span></div>
 </div>
 </body>
 </html>
