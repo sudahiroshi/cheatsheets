@@ -1,7 +1,7 @@
 # upLaTeX チートシート 収録内容一覧（tex_plan.md）
 
 対象: **upLaTeX + dvipdfmx**（TeX Live 2024 / e-upTeX）。
-紙面: A4 横 2〜3 ページ、白背景＋カテゴリ色の枠・見出し。
+紙面: A4 横 4 ページ、白背景＋カテゴリ色の枠・見出し。
 この一覧がそのまま `tex_cheatsheet.html` のカード群になる。各項目は「見出し / コマンド例 / 一言説明」の3点セット。
 
 > 注意: pdfLaTeX / LuaLaTeX 固有の書き方（`\usepackage[utf8]{inputenc}` など）は意図的に排除している。
@@ -19,6 +19,7 @@
 | F | 数式 | 赤 |
 | G | 図・表 | 橙 |
 | H | 参照・文献・コード・日本語・トラブル | ティール |
+| I | 数学記号の入力（逆引き） | マゼンタ |
 
 ---
 
@@ -59,7 +60,7 @@
 | B10 | 数式の太字 [bm] | `\usepackage{bm}` | 数式の太字斜体 `\bm{x}`（ベクトル表記） |
 | B11 | リンク・しおり [hyperref + pxjahyper] | `\usepackage{hyperref}`<br>`\usepackage{pxjahyper}` | PDF のリンク・しおり。`pxjahyper` が和文しおりの文字化けを防ぐ |
 | B12 | URL の折り返し [url] | `\usepackage{url}` | `\url{https://…}` を折り返し付きで組む |
-| B13 | その他の定番パッケージ（一覧） | `booktabs` `multirow` `array` `tabularx` `enumitem`<br>`caption` `subcaption` `listings` `jvlisting` `siunitx` `otf` | `\usepackage` で読むだけの定番。使い方は E / F / G / H の各カードを参照 |
+| B13 | その他の定番パッケージ（一覧） | `booktabs` `multirow` `array` `tabularx` `enumitem`<br>`caption` `subcaption` `listings` `jvlisting` `siunitx` `cleveref` `otf` | `\usepackage` で読むだけの定番。使い方は E / F / G / H の各カードを参照 |
 
 **計 13 項目**
 
@@ -129,27 +130,28 @@
 | F2 | ディスプレイ数式 | `\[ E = mc^2 \]` | 別行立て。番号が要らないときの基本形 |
 | F3 | 番号付き数式 | `\begin{equation}\label{eq:x} … \end{equation}`<br>`equation*` は番号なし | `*` 付きは amsmath が必要 |
 | F4 | 番号の制御 | `\tag{A.1}` / `\notag` / `\nonumber` | 任意の式番号を付ける／その行だけ番号を消す |
-| F5 | 複数行（揃える） | `\begin{align} a &= b \\ &= c \end{align}` | `&` の位置で縦に揃う。`align*` は番号なし |
-| F6 | 複数行（その他） | `gather`（中央揃え）/ `multline`（長い式を分割）<br>`split`（1 つの番号で複数行）/ `aligned`（部分揃え） | `split` `aligned` は `equation` の中に入れて使う |
-| F7 | 場合分け | `\begin{cases} 1 & (x>0) \\ 0 & (x\le 0) \end{cases}` | 左の大括弧付き。`\begin{equation}` の中に入れる |
-| F8 | 分数・根号 | `\frac{a}{b}` `\dfrac{a}{b}` `\tfrac{a}{b}`<br>`\sqrt{x}` `\sqrt[3]{x}` | `\dfrac` は常にディスプレイ寸法、`\tfrac` は常に小さく |
-| F9 | 添字 | `x^{2}` `a_{ij}` `x_i^2` `{}^{t}\!A` | 2 文字以上の添字は必ず `{ }` で囲む |
-| F10 | 大型演算子 | `\sum_{i=1}^{n}` `\prod_{i=1}^{n}` `\int_a^b`<br>`\iint` `\oint` `\lim_{x\to 0}` `\max_{i}` | インラインでは上下に付かない。`\limits` で強制できる |
-| F11 | 括弧の自動伸縮 | `\left( … \right)` `\left\{ … \right.`<br>`\bigl \Bigl \biggl \Biggl` | `\right.` は閉じ括弧なし。手動サイズは `\bigl` 系 |
-| F12 | 括弧・絶対値の種類 | `\langle x \rangle` `\lvert x \rvert`<br>`\lVert x \rVert` `\lfloor \rfloor \lceil \rceil` | 山括弧／絶対値／ノルム／床・天井 |
-| F13 | 関数名（立体） | `\sin \cos \tan \log \ln \exp`<br>`\max \min \arg \det \dim \gcd` | 自前にないものは `\operatorname{sgn}` で作る |
-| F14 | 演算子・関係子 | `\cdot \times \div \pm \mp \leq \geq \neq \approx`<br>`\simeq \equiv \sim \propto \ll \gg \in \notin`<br>`\subset \subseteq \cup \cap \setminus \emptyset`<br>`\forall \exists \neg \land \lor \infty \partial \nabla`<br>`\to \mapsto \Rightarrow \Leftrightarrow \therefore` | 1 カードにミニグリッドでまとめる |
-| F15 | ギリシャ文字（小文字） | `\alpha \beta \gamma \delta \epsilon \varepsilon \zeta`<br>`\eta \theta \vartheta \iota \kappa \lambda \mu \nu \xi`<br>`\pi \rho \sigma \tau \upsilon \phi \varphi \chi \psi \omega` | o（オミクロン）はラテン文字の `o` を使う |
-| F16 | ギリシャ文字（大文字） | `\Gamma \Delta \Theta \Lambda \Xi \Pi`<br>`\Sigma \Upsilon \Phi \Psi \Omega` | 大文字は既定で立体。斜体にするなら `\varGamma` 系（amsmath） |
-| F17 | アクセント | `\hat{x}` `\bar{x}` `\vec{x}` `\dot{x}` `\ddot{x}` `\tilde{x}`<br>`\overline{AB}` `\underline{x}` `\overrightarrow{AB}`<br>`\widehat{ABC}` `\widetilde{ABC}` | 2 文字以上には `\wide…` / `\over…` 系を使う |
-| F18 | 数式内の書体 | `\mathrm{d}` `\mathbf{A}` `\bm{x}` `\mathit{}`<br>`\mathcal{F}` `\mathbb{R}` `\mathsf{}` | 単位や微分の d は立体 `\mathrm`、ベクトル太字は `\bm` |
-| F19 | 数式内の日本語 | `\text{ただし }x>0` | `\text{}` は amsmath。数式中に和文を直書きしない |
-| F20 | 行列 | `pmatrix`( ) `bmatrix`[ ] `vmatrix`\| \|<br>`Vmatrix`‖ ‖ `matrix`(括弧なし) `array` | `array` は列指定が要る。他は amsmath で括弧付き |
-| F21 | 行列の省略記号 | `\cdots` `\vdots` `\ddots` `\dots` | 横／縦／斜めの三点。文脈任せなら `\dots` |
-| F22 | 数式内の空き | `\,`（細） `\quad` `\qquad` `\!`（負） | 記号の詰まり具合を手で微調整する |
-| F23 | 単位（siunitx v3） | `\num{1.2e3}` `\unit{\kilo\gram}`<br>`\qty{9.8}{\meter\per\second\squared}`<br>`\qtyrange{10}{20}{\celsius}` | 数値と単位の間を自動で正しく空ける。旧 `\SI` `\si` も互換で動くが新記法を推奨 |
+| F5 | 式番号を節ごとに | `\numberwithin{equation}{section}`<br>`\numberwithin{figure}{section}` | amsmath。`(2.3)` のように「節.通し番号」になる。章のある文書なら `{chapter}` |
+| F6 | 複数行（揃える） | `\begin{align} a &= b \\ &= c \end{align}` | `&` の位置で縦に揃う。`align*` は番号なし |
+| F7 | 複数行（その他） | `gather`（中央揃え）/ `multline`（長い式を分割）<br>`split`（1 つの番号で複数行）/ `aligned`（部分揃え） | `split` `aligned` は `equation` の中に入れて使う |
+| F8 | 場合分け | `\begin{cases} 1 & (x>0) \\ 0 & (x\le 0) \end{cases}` | 左の大括弧付き。`\begin{equation}` の中に入れる |
+| F9 | 分数・根号 | `\frac{a}{b}` `\dfrac{a}{b}` `\tfrac{a}{b}`<br>`\sqrt{x}` `\sqrt[3]{x}` | `\dfrac` は常にディスプレイ寸法、`\tfrac` は常に小さく |
+| F10 | 添字 | `x^{2}` `a_{ij}` `x_i^2` `{}^{t}\!A` | 2 文字以上の添字は必ず `{ }` で囲む |
+| F11 | 大型演算子 | `\sum_{i=1}^{n}` `\prod_{i=1}^{n}` `\int_a^b`<br>`\iint` `\oint` `\lim_{x\to 0}` `\max_{i}` | インラインでは上下に付かない。`\limits` で強制できる |
+| F12 | 括弧の自動伸縮 | `\left( … \right)` `\left\{ … \right.`<br>`\bigl \Bigl \biggl \Biggl` | `\right.` は閉じ括弧なし。手動サイズは `\bigl` 系 |
+| F13 | 括弧・絶対値の種類 | `\langle x \rangle` `\lvert x \rvert`<br>`\lVert x \rVert` `\lfloor \rfloor \lceil \rceil` | 山括弧／絶対値／ノルム／床・天井 |
+| F14 | 関数名（立体） | `\sin \cos \tan \log \ln \exp`<br>`\max \min \arg \det \dim \gcd` | 自前にないものは `\operatorname{sgn}` で作る |
+| F15 | 演算子・関係子 | `\cdot \times \div \pm \mp \leq \geq \neq \approx`<br>`\simeq \equiv \sim \propto \ll \gg \in \notin`<br>`\subset \subseteq \cup \cap \setminus \emptyset`<br>`\forall \exists \neg \land \lor \infty \partial \nabla`<br>`\to \mapsto \Rightarrow \Leftrightarrow \therefore` | 1 カードにミニグリッドでまとめる |
+| F16 | ギリシャ文字（小文字） | `\alpha \beta \gamma \delta \epsilon \varepsilon \zeta`<br>`\eta \theta \vartheta \iota \kappa \lambda \mu \nu \xi`<br>`\pi \rho \sigma \tau \upsilon \phi \varphi \chi \psi \omega` | o（オミクロン）はラテン文字の `o` を使う |
+| F17 | ギリシャ文字（大文字） | `\Gamma \Delta \Theta \Lambda \Xi \Pi`<br>`\Sigma \Upsilon \Phi \Psi \Omega` | 大文字は既定で立体。斜体にするなら `\varGamma` 系（amsmath） |
+| F18 | アクセント | `\hat{x}` `\bar{x}` `\vec{x}` `\dot{x}` `\ddot{x}` `\tilde{x}`<br>`\overline{AB}` `\underline{x}` `\overrightarrow{AB}`<br>`\widehat{ABC}` `\widetilde{ABC}` | 2 文字以上には `\wide…` / `\over…` 系を使う |
+| F19 | 数式内の書体 | `\mathrm{d}` `\mathbf{A}` `\bm{x}` `\mathit{}`<br>`\mathcal{F}` `\mathbb{R}` `\mathsf{}` | 単位や微分の d は立体 `\mathrm`、ベクトル太字は `\bm` |
+| F20 | 数式内の日本語 | `\text{ただし }x>0` | `\text{}` は amsmath。数式中に和文を直書きしない |
+| F21 | 行列 | `pmatrix`( ) `bmatrix`[ ] `vmatrix`\| \|<br>`Vmatrix`‖ ‖ `matrix`(括弧なし) `array` | `array` は列指定が要る。他は amsmath で括弧付き |
+| F22 | 行列の省略記号 | `\cdots` `\vdots` `\ddots` `\dots` | 横／縦／斜めの三点。文脈任せなら `\dots` |
+| F23 | 数式内の空き | `\,`（細） `\quad` `\qquad` `\!`（負） | 記号の詰まり具合を手で微調整する |
+| F24 | 単位（siunitx v3） | `\num{1.2e3}` `\unit{\kilo\gram}`<br>`\qty{9.8}{\meter\per\second\squared}`<br>`\qtyrange{10}{20}{\celsius}` | 数値と単位の間を自動で正しく空ける。旧 `\SI` `\si` も互換で動くが新記法を推奨 |
 
-**計 23 項目**
+**計 24 項目**
 
 ---
 
@@ -181,8 +183,9 @@
 | G13 | [表] 罫線（booktabs） | `\toprule` `\midrule` `\bottomrule` `\cmidrule{2-3}` | 太さが整った 3 本線。**縦罫線は使わない**のが作法 |
 | G14 | [表] セルの結合 | `\multicolumn{2}{c}{見出し}`<br>`\multirow{2}{*}{縦結合}` | 横結合は標準、縦結合は `multirow` パッケージ |
 | G15 | [表] 幅を指定する表 | `\begin{tabularx}{\linewidth}{lXr}`<br>`… \end{tabularx}` | `X` 列が残り幅を自動で吸収する |
+| G16 | [表] 数値を小数点で揃える | `\begin{tabular}{l S[table-format=2.3]}`<br>`試料 & {質量 [g]} \\`<br>`A & 12.345 \\  B & 7.2 \\`<br>`\end{tabular}` | siunitx の `S` 列。見出しは `{ }` で囲んで数値解釈を止める。`table-format` で整数部・小数部の桁を指定 |
 
-**計 15 項目**
+**計 16 項目**
 
 ---
 
@@ -194,58 +197,100 @@
 |---|---|---|---|
 | H1 | ラベルと参照 | `\label{sec:x}` → `\ref{sec:x}`<br>`\eqref{eq:x}` `\pageref{}` `\autoref{}` | `\eqref` は括弧付きの式番号、`\autoref` は「図 3」のように種別付き |
 | H2 | ラベル命名の作法 | `sec:` `fig:` `tab:` `eq:` | 接頭辞で種別が分かるようにする |
-| H3 | 参照が ?? になる | もう一度コンパイルする | 1 回目は `.aux` に書き出すだけ。`latexmk` なら自動 |
-| H4 | 脚注 | `\footnote{注}`<br>`\footnotemark` + `\footnotetext{注}` | 表や minipage の中では後者に分けると確実 |
+| H3 | 種別付きで参照する [cleveref] | `\usepackage{cleveref}`（hyperref の後）<br>`\crefname{figure}{図}{図}`<br>`\creflabelformat{equation}{(#2#1#3)}`<br>`\cref{fig:x}` → 図 3 | `\ref` と違い「図 3」「式 (2)」のように種別ごと出す。和文では `\crefname` で名前を定義する |
+| H4 | 参照が ?? になる | もう一度コンパイルする | 1 回目は `.aux` に書き出すだけ。`latexmk` なら自動 |
+| H5 | 脚注 | `\footnote{注}`<br>`\footnotemark` + `\footnotetext{注}` | 表や minipage の中では後者に分けると確実 |
 
 ### 参考文献
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H5 | BibTeX | `\bibliographystyle{junsrt}`<br>`\bibliography{ref}` | 処理は **`upbibtex`**（`bibtex` や `pbibtex` ではない） |
-| H6 | 日本語向け文献スタイル | `junsrt`（引用順）`jplain` `jalpha` `jabbrv` | `junsrt` は出現順に番号を振る。和文論文で最も使われる |
-| H7 | natbib | `\usepackage{natbib}`<br>`\citep{key}` `\citet{key}` | 括弧付き引用／著者名を本文に出す引用 |
-| H8 | 索引 | `\usepackage{makeidx}` `\makeindex`<br>`\index{項目}` `\printindex` | 処理は **`upmendex`**（日本語索引の読み仮名に対応） |
+| H6 | BibTeX | `\bibliographystyle{junsrt}`<br>`\bibliography{ref}` | 処理は **`upbibtex`**（`bibtex` や `pbibtex` ではない） |
+| H7 | 日本語向け文献スタイル | `junsrt`（引用順）`jplain` `jalpha` `jabbrv` | `junsrt` は出現順に番号を振る。和文論文で最も使われる |
+| H8 | natbib | `\usepackage{natbib}`<br>`\citep{key}` `\citet{key}` | 括弧付き引用／著者名を本文に出す引用 |
+| H9 | 索引 | `\usepackage{makeidx}` `\makeindex`<br>`\index{項目}` `\printindex` | 処理は **`upmendex`**（日本語索引の読み仮名に対応） |
 
 ### ソースコード
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H9 | そのまま出す（インライン） | `\verb|printf("%d", n);|` | 区切り文字は中身に出てこない記号なら何でも良い |
-| H10 | そのまま出す（ブロック） | `\begin{verbatim} … \end{verbatim}` | 整形なしで等幅出力。中で命令は効かない |
-| H11 | listings の設定 | `\lstset{basicstyle=\ttfamily\small,`<br>`frame=single, numbers=left,`<br>`breaklines=true, language=C}` | 枠・行番号・自動折り返し・言語指定 |
-| H12 | listings の使用 | `\begin{lstlisting} … \end{lstlisting}`<br>`\lstinputlisting{code.c}` | 直書きと外部ファイル読み込み |
-| H13 | 日本語を含むコード | `\usepackage{jvlisting}` | `listings` 単体では和文が化ける。`jvlisting` は jlisting の後継 |
+| H10 | そのまま出す（インライン） | `\verb|printf("%d", n);|` | 区切り文字は中身に出てこない記号なら何でも良い |
+| H11 | そのまま出す（ブロック） | `\begin{verbatim} … \end{verbatim}` | 整形なしで等幅出力。中で命令は効かない |
+| H12 | listings の設定 | `\lstset{basicstyle=\ttfamily\small,`<br>`frame=single, numbers=left,`<br>`breaklines=true, language=C}` | 枠・行番号・自動折り返し・言語指定 |
+| H13 | listings の使用 | `\begin{lstlisting} … \end{lstlisting}`<br>`\lstinputlisting{code.c}` | 直書きと外部ファイル読み込み |
+| H14 | 日本語を含むコード | `\usepackage{jvlisting}` | `listings` 単体では和文が化ける。`jvlisting` は jlisting の後継 |
 
 ### 日本語組版
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H14 | 文字コード | `\usepackage[utf8]{inputenc}` ← 不要<br>`\usepackage[T1]{fontenc}` ← 不要 | upLaTeX は内部 Unicode で UTF-8 がそのまま通る。pdfLaTeX 用のこれらを混ぜると壊れる |
-| H15 | 和欧文間の空き | `\xkanjiskip=.25zw plus 1pt minus 1pt`<br>`\kanjiskip=0pt plus .1zw` | 和文と欧文の間／和文同士の間の空き。`\inhibitglue` で局所的に抑止。`zw` は全角幅の単位（`\zw` という命令は無い） |
-| H16 | ルビ | `\usepackage{pxrubrica}`<br>`\ruby{漢字}{かん\|じ}`（モノルビ）<br>`\ruby[g]{漢字}{かんじ}`（グループルビ） | ルビ側を `\|` で区切って各文字に対応させる。`[g]` は全体に 1 つ |
-| H17 | 縦書き | `\documentclass[uplatex,dvipdfmx,tate,paper=a4]{jlreq}`<br>`\tate` / `\yoko` | jlreq は `tate` オプションで縦組（旧来のクラスなら `utarticle`）。`\tate` `\yoko` での切替はページ先頭か箱の中（`plext` の `\parbox<t>{}`）でのみ可 |
-| H18 | 多ウェイト和文 | `\usepackage[deluxe]{otf}`<br>`\ajMaru{1}` `\ajKakko{1}` `\UTF{9DD7}` `\CID{1481}` | 細字・中字・太字を使い分けられる。`\aj…` 系で丸数字・括弧数字、`\UTF` `\CID` で異体字。（`\ajLabel` は引数の取り方が特殊なので `\ajMaru` 系を推奨） |
+| H15 | 文字コード | `\usepackage[utf8]{inputenc}` ← 不要<br>`\usepackage[T1]{fontenc}` ← 不要 | upLaTeX は内部 Unicode で UTF-8 がそのまま通る。pdfLaTeX 用のこれらを混ぜると壊れる |
+| H16 | 和欧文間の空き | `\xkanjiskip=.25zw plus 1pt minus 1pt`<br>`\kanjiskip=0pt plus .1zw` | 和文と欧文の間／和文同士の間の空き。`\inhibitglue` で局所的に抑止。`zw` は全角幅の単位（`\zw` という命令は無い） |
+| H17 | ルビ | `\usepackage{pxrubrica}`<br>`\ruby{漢字}{かん\|じ}`（モノルビ）<br>`\ruby[g]{漢字}{かんじ}`（グループルビ） | ルビ側を `\|` で区切って各文字に対応させる。`[g]` は全体に 1 つ |
+| H18 | 縦書き | `\documentclass[uplatex,dvipdfmx,tate,paper=a4]{jlreq}`<br>`\tate` / `\yoko` | jlreq は `tate` オプションで縦組（旧来のクラスなら `utarticle`）。`\tate` `\yoko` での切替はページ先頭か箱の中（`plext` の `\parbox<t>{}`）でのみ可 |
+| H19 | 多ウェイト和文 | `\usepackage[deluxe]{otf}`<br>`\ajMaru{1}` `\ajKakko{1}` `\UTF{9DD7}` `\CID{1481}` | 細字・中字・太字を使い分けられる。`\aj…` 系で丸数字・括弧数字、`\UTF` `\CID` で異体字。（`\ajLabel` は引数の取り方が特殊なので `\ajMaru` 系を推奨） |
 
 ### トラブルシューティング
 
 | # | 症状 | 対処 | 一言説明 |
 |---|---|---|---|
-| H19 | Overfull \hbox | `\sloppy` / `\-` / `\raggedright` | 行が右にはみ出す。単語間を緩める／分割位置を教える／右を揃えない |
-| H20 | Undefined control sequence | パッケージの読み込み漏れ・綴り間違い | ログの行番号の直前を見る |
-| H21 | 目次・図表番号が古い | `latexmk main.tex` | 目次やページ番号は 2〜3 回回さないと揃わない。`latexmk` が必要回数を判断する |
-| H22 | 画像が出ない・ずれる | `dvipdfmx` オプション不一致／BB 不足 | ドライバをクラスオプションで統一、`extractbb` で `.xbb` を作る |
-| H23 | しおりが文字化け | `\usepackage{pxjahyper}` を `hyperref` の後に | upLaTeX + hyperref + dvipdfmx の定番対策 |
-| H24 | .aux 破損・原因不明のエラー | `latexmk -C` 後に再コンパイル | 中間ファイルを全部消してやり直す |
+| H20 | Overfull \hbox | `\sloppy` / `\-` / `\raggedright` | 行が右にはみ出す。単語間を緩める／分割位置を教える／右を揃えない |
+| H21 | Undefined control sequence | パッケージの読み込み漏れ・綴り間違い | ログの行番号の直前を見る |
+| H22 | 目次・図表番号が古い | `latexmk main.tex` | 目次やページ番号は 2〜3 回回さないと揃わない。`latexmk` が必要回数を判断する |
+| H23 | 画像が出ない・ずれる | `dvipdfmx` オプション不一致／BB 不足 | ドライバをクラスオプションで統一、`extractbb` で `.xbb` を作る |
+| H24 | しおりが文字化け | `\usepackage{pxjahyper}` を `hyperref` の後に | upLaTeX + hyperref + dvipdfmx の定番対策 |
+| H25 | 提出前にフォント埋め込み確認 | `pdffonts main.pdf` | `emb` 列がすべて `yes` なら埋め込み済み。`no` があると提出先の環境で和文が出ない・別の字になる |
+| H26 | .aux 破損・原因不明のエラー | `latexmk -C` 後に再コンパイル | 中間ファイルを全部消してやり直す |
 
 ### 自作マクロ（最小限）
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H25 | 引数なしマクロ | `\newcommand{\R}{\mathbb{R}}` | 既存の名前と衝突するとエラーになる |
-| H26 | 引数付きマクロ | `\newcommand{\abs}[1]{\left|#1\right|}` | `[1]` が引数の個数、`#1` が 1 番目の引数 |
-| H27 | 再定義と演算子定義 | `\renewcommand{\labelitemi}{\textbullet}`<br>`\DeclareMathOperator{\argmax}{arg\,max}` | 既存命令の上書き／立体の新しい数式演算子 |
+| H27 | 引数なしマクロ | `\newcommand{\R}{\mathbb{R}}` | 既存の名前と衝突するとエラーになる |
+| H28 | 引数付きマクロ | `\newcommand{\abs}[1]{\left|#1\right|}` | `[1]` が引数の個数、`#1` が 1 番目の引数 |
+| H29 | 再定義と演算子定義 | `\renewcommand{\labelitemi}{\textbullet}`<br>`\DeclareMathOperator{\argmax}{arg\,max}` | 既存命令の上書き／立体の新しい数式演算子 |
 
-**計 27 項目**
+**計 29 項目**
+
+---
+
+## I. 数学記号の入力（マゼンタ）※ 4 ページ目の逆引き
+
+記号から引くページ。`\usepackage{amsmath,amssymb}` を前提とし、amssymb が要る記号には ★ を付けている。
+
+| # | 見出し | 記号 → コマンド | 一言説明 |
+|---|---|---|---|
+| I1 | このページの読み方 | `記号 → 入力するコマンド` `★ … amssymb が必要` | \usepackage{amsmath,amssymb} が前提。記号は $…$ か別行立ての数式の中でのみ使える |
+| I2 | ギリシャ文字（小文字） | α `\alpha` β `\beta` γ `\gamma` δ `\delta` ϵ `\epsilon` ε `\varepsilon` ζ `\zeta` η `\eta` θ `\theta` ϑ `\vartheta` ι `\iota` κ `\kappa` λ `\lambda` μ `\mu` ν `\nu` ξ `\xi` π `\pi` ϖ `\varpi` ρ `\rho` ϱ `\varrho` σ `\sigma` ς `\varsigma` τ `\tau` υ `\upsilon` ϕ `\phi` φ `\varphi` χ `\chi` ψ `\psi` ω `\omega` | o（オミクロン）はラテン文字の o をそのまま書く |
+| I3 | ギリシャ文字（大文字） | Γ `\Gamma` Δ `\Delta` Θ `\Theta` Λ `\Lambda` Ξ `\Xi` Π `\Pi` Σ `\Sigma` Υ `\Upsilon` Φ `\Phi` Ψ `\Psi` Ω `\Omega` | A B E… はラテン大文字で代用。斜体にするなら \varGamma 系（amsmath） |
+| I4 | 四則・二項演算子 | ± `\pm` ∓ `\mp` × `\times` ÷ `\div` ⋅ `\cdot` ∗ `\ast` ⋆ `\star` ∘ `\circ` ∙ `\bullet` ⊕ `\oplus` ⊖ `\ominus` ⊗ `\otimes` ⊘ `\oslash` ⊙ `\odot` † `\dagger` ‡ `\ddagger` ∪ `\cup` ∩ `\cap` ∨ `\vee` ∧ `\wedge` ∖ `\setminus` ⊎ `\uplus` ⊔ `\sqcup` ⊓ `\sqcap` | 掛け算の点は \cdot。全角の ＋ − × ÷ は数式に書かない |
+| I5 | 関係子（大小・等号） | ≠ `\neq` ≤ `\leq` ≥ `\geq` ≪ `\ll` ≫ `\gg` ≡ `\equiv` ≈ `\approx` ≅ `\cong` ≃ `\simeq` ∼ `\sim` ≍ `\asymp` ∝ `\propto` ≐ `\doteq` ≺ `\prec` ≻ `\succ` ≼ `\preceq` ≽ `\succeq` ⊥ `\perp` ∥ `\parallel` | 不等号は <  > をそのまま打てる。≤ ≥ はコマンドが要る |
+| I6 | 和文の教科書で使う記号 | ≦ `\leqq★` ≧ `\geqq★` ≒ `\fallingdotseq★` ∴ `\therefore★` ∵ `\because★` ∠ `\angle` ⊥ `\perp` ∥ `\parallel` △ `\triangle` ∽ `\backsim★` ≡ `\equiv` ° `^\circ` | 日本の教科書の ≦ ≧ は \leqq \geqq（★は amssymb）。合同は \equiv、相似は \backsim |
+| I7 | 集合 | ∈ `\in` ∉ `\notin` ∋ `\ni` ⊂ `\subset` ⊃ `\supset` ⊆ `\subseteq` ⊇ `\supseteq` ⊊ `\subsetneq★` ∅ `\emptyset` ∅ `\varnothing★` ℕ `\mathbb{N}★` ℤ `\mathbb{Z}★` ℚ `\mathbb{Q}★` ℝ `\mathbb{R}★` ℂ `\mathbb{C}★` | 数の集合は \mathbb（amssymb）。空集合は丸い \varnothing の方が読みやすい |
+| I8 | 否定（斜線付き） | ≠ `\neq` ∉ `\notin` ≰ `\nleq★` ≱ `\ngeq★` ∤ `\nmid★` ⊄ `\nsubseteq★` ∄ `\nexists★` | 専用コマンドが無い記号は \not を前に置く（例 \not\equiv） |
+| I9 | 矢印 | → `\to` ← `\leftarrow` ↔ `\leftrightarrow` ⟶ `\longrightarrow` ⇒ `\Rightarrow` ⇐ `\Leftarrow` ⇔ `\Leftrightarrow` ⟹ `\Longrightarrow` ↦ `\mapsto` ↑ `\uparrow` ↓ `\downarrow` ↗ `\nearrow` ↘ `\searrow` ⇀ `\rightharpoonup` ⇌ `\rightleftharpoons` | 写像は \to、含意は \Rightarrow。矢印の上に字を乗せるなら \xrightarrow{f}（amsmath） |
+| I10 | 大型演算子 | ∑ `\sum` ∏ `\prod` ∐ `\coprod` ∫ `\int` ∬ `\iint` ∭ `\iiint` ∮ `\oint` ⋃ `\bigcup` ⋂ `\bigcap` ⨆ `\bigsqcup` ⋁ `\bigvee` ⋀ `\bigwedge` ⨁ `\bigoplus` ⨂ `\bigotimes` | 範囲は \sum_{i=1}^{n}。インラインでは上下に付かないので \limits で強制 |
+| I11 | 論理・証明 | ∀ `\forall` ∃ `\exists` ∄ `\nexists★` ¬ `\neg` ∧ `\land` ∨ `\lor` ⇒ `\Rightarrow` ⟺ `\iff` ∴ `\therefore★` ∵ `\because★` ⊢ `\vdash` ⊨ `\models` □ `\square★` ∎ `\blacksquare★` | 証明の終わりは \blacksquare か amsthm の \qedhere |
+| I12 | 微分・解析 | ∂ `\partial` ∇ `\nabla` ∞ `\infty` ′ `'` ″ `''` ℓ `\ell` ℏ `\hbar` ℜ `\Re` ℑ `\Im` lim `\lim` sup `\sup` inf `\inf` ∫ `\int` | 微分の d は立体で \mathrm{d}x。極限は \lim_{n\to\infty} |
+| I13 | 省略記号 | … `\dots` ⋯ `\cdots` ⋮ `\vdots` ⋱ `\ddots` … `\ldots` | \dots は前後から高さを判断（amsmath）。横一列は \cdots、行列の縦は \vdots |
+| I14 | 括弧・絶対値 | ⟨ `\langle` ⟩ `\rangle` \| `\lvert` ‖ `\lVert` ⌊ `\lfloor` ⌋ `\rfloor` ⌈ `\lceil` ⌉ `\rceil` { `\{` } `\}` | 中身に合わせて伸ばすなら \left( … \right)。片側だけなら \right. |
+| I15 | 文字の上下に付ける | `\hat{x}` `\bar{x}` `\vec{x}` `\dot{x}` `\ddot{x}` `\tilde{x}` `\check{x}` `\acute{x}` `\grave{x}` `\widehat{ABC}` `\widetilde{ABC}` `\overline{AB}` `\underline{x}` `\overrightarrow{AB}` `\overbrace{}^{}` `\underbrace{}_{}` | 2 文字以上に掛けるときは \wide… / \over… 系。ベクトルは \vec か太字 \bm |
+| I16 | 数式用の書体 | `\mathrm{}` `\mathit{}` `\mathbf{}` `\mathsf{}` `\mathtt{}` `\mathcal{F}` `\mathbb{R}★` `\mathfrak{g}★` `\bm{x}` `\boldsymbol{x}` | 単位・関数名・微分の d は立体 \mathrm。ベクトル・行列の太字斜体は \bm（bm） |
+| I17 | 角度・単位・パーセント | `30^\circ        25^\circ\mathrm{C}` `50\%            \qty{9.8}{\meter\per\second\squared}` | 度は ^\circ。単位付きの数値は siunitx の \qty が確実（数値と単位の間を自動で空ける） |
+| I18 | 記号の間隔がおかしいとき | `a \mathbin{\odot} b     （演算子扱い）` `a \mathrel{:=} b        （関係子扱い）` `\operatorname{sgn} x    （関数名）` | 自作記号は種類を宣言しないと前後の空きが崩れる。f\colon A\to B の : は \colon |
+| I19 | 本文の中に記号を出す | `気温は $25^\circ\mathrm{C}$ だった。` `\textpm   \textdegree   \texttimes` | 記号は数式モード専用。本文に 1 字だけ出すなら $…$ で囲むか \text… 系を使う |
+| I20 | 記号が見つからないとき | `texdoc symbols` `texdoc amssymb` `detexify.kirelabs.org` | texdoc symbols は約 1 万 4 千個の記号一覧。Detexify は手書きした形からコマンドを探せる |
+| I21 | 記号の読み方（名前で探す） | ∈ `属する` ∀ `任意の` ∃ `存在する` ∂ `偏微分` ∇ `ナブラ` ∞ `無限大` ∝ `比例` ≡ `合同` ⊂ `含まれる` ∴ `ゆえに` ∵ `なぜなら` ∑ `総和` ∏ `総乗` ∫ `積分` ⊥ `垂直` ∥ `平行` ≒ `ほぼ等しい` | 名前がわかればコマンドも探せる。記号一覧は英語名で並ぶので forall・partial などの語で引く |
+| I22 | コピペした数式が通らない | `−（U+2212）  ×  ÷  ′  ”  全角空白` `↓ 半角のコマンドに直す` `-  \times  \div  '  ''  （半角空白）` | Web や Word からコピーすると全角記号・特殊記号が混じる。エラーか文字化けの原因で見つけにくい |
+| I23 | ベクトル・行列でよく使う記法 | `A^{\top}        \lVert x\rVert` `\langle x,y\rangle   \operatorname{rank} A` `\bm{x}          \overline{z}` | 転置は A^{\top}（\mathsf{T} を使う流儀も）。ノルムは \lVert、内積は \langle（amsmath） |
+| I24 | 確率・統計でよく使う記法 | `\bar{x}   \hat{\theta}   \sigma^{2}` `X \sim N(\mu, \sigma^{2})` `\mathbb{E}[X]   \Pr(X \leq x)` | 標本平均は \bar{x}、推定値は \hat{}。「従う」は \sim |
+| I25 | 和文の記号 | `※ 〒 ℃ ○ △ □ ★ 〜 ・ …` `\ajMaru{1}    \ajKakko{1}` | 和文記号はそのまま打てる。丸数字・括弧数字は otf の命令で出す（①②は環境依存なので避ける） |
+| I26 | 異体字・キーボードに無い字 | `\UTF{9DD7}   （鷗）` `\CID{1481}` | otf パッケージ。Unicode の符号位置を 16 進で指定する。髙・﨑 などの人名用の字に |
+| I27 | エディタで楽に入力する | `VS Code + LaTeX Workshop` `  \ を打つ → コマンド候補` `  数式にカーソル → プレビュー` | よく使う記号はスニペット登録が早い。数式プレビューで括弧の対応も確認できる |
+| I28 | \text と \mathrm の使い分け | `\text{ただし }x>0      （和文・文章）` `\mathrm{d}x  \mathrm{km}   （単位・立体）` `\operatorname{sgn} x   （関数名）` | 数式の中の和文は \text、単位や微分の d は \mathrm。直に打つと斜体になり空きも崩れる |
+| I29 | よくある入力ミス | `$$ … $$        → \[ … \]` `x_12           → x_{12}` `\left( だけ    → \right) と対で` | 添字・べき乗は 2 文字以上なら必ず { }。\left と \right は必ず対にする（片側は \right.） |
+
+**計 29 項目**
 
 ---
 
@@ -258,12 +303,13 @@
 | C 文書構造と見出し | 10 |
 | D 文字装飾・段落・特殊文字 | 11 |
 | E 箇条書き | 8 |
-| F 数式 | 23 |
-| G 図・表 | 15 |
-| H 参照・文献・コード・日本語・トラブル | 27 |
-| **合計** | **112** |
+| F 数式 | 24 |
+| G 図・表 | 16 |
+| H 参照・文献・コード・日本語・トラブル | 29 |
+| I 数学記号の入力 | 29 |
+| **合計** | **145** |
 
-各カテゴリの箇条書きを 1 カード = 1 トピックに分解し、重複・陳腐化した項目を整理した結果、合計 112 枚になっている。
+各カテゴリの箇条書きを 1 カード = 1 トピックに分解し、重複・陳腐化した項目を整理した結果、合計 145 枚になっている。
 
 ---
 

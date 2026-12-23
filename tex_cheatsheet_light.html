@@ -13,6 +13,7 @@
   --cF: #c0272d;
   --cG: #d2691e;
   --cH: #0f7b7b;
+  --cI: #8a1f6b;
   --ink:#1a1a1a; --sub:#3f3f3f; --line:#d5d5d5; --codebg:#f4f4f4;
   --mono:"SFMono-Regular","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
 }
@@ -60,6 +61,13 @@ html,body{background:#8f8f8f;
 .cg span{font-family:var(--mono);font-size:6.12pt;line-height:1.3;
   background:var(--codebg);border:.3pt solid #dedede;border-radius:.4mm;
   padding:0 .55mm;white-space:nowrap}
+.sy{display:flex;flex-wrap:wrap;gap:.35mm;margin-bottom:.55mm}
+.sy span{display:inline-flex;align-items:baseline;gap:.45mm;
+  background:var(--codebg);border:.3pt solid #dedede;border-radius:.4mm;
+  padding:0 .55mm;white-space:nowrap;line-height:1.35}
+.sy i{font-style:normal;font-size:7.2pt;color:#000;
+  font-family:"Hiragino Mincho ProN","Apple Symbols","Times New Roman",serif}
+.sy em{font-style:normal;font-family:var(--mono);font-size:5.95pt;color:#333}
 .cd{font-size:6.24pt;line-height:1.35;color:var(--sub)}
 /* 柱 */
 .foot{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
@@ -73,6 +81,7 @@ html,body{background:#8f8f8f;
 .cF{border-top-color:var(--cF)} .cF>.ct{color:var(--cF);background:color-mix(in srgb,var(--cF) 9%,#fff)} .sF{background:var(--cF)} .lgF i{background:var(--cF)}
 .cG{border-top-color:var(--cG)} .cG>.ct{color:var(--cG);background:color-mix(in srgb,var(--cG) 9%,#fff)} .sG{background:var(--cG)} .lgG i{background:var(--cG)}
 .cH{border-top-color:var(--cH)} .cH>.ct{color:var(--cH);background:color-mix(in srgb,var(--cH) 9%,#fff)} .sH{background:var(--cH)} .lgH i{background:var(--cH)}
+.cI{border-top-color:var(--cI)} .cI>.ct{color:var(--cI);background:color-mix(in srgb,var(--cI) 9%,#fff)} .sI{background:var(--cI)} .lgI i{background:var(--cI)}
 @media print{
   html,body{background:#fff}
   .page{margin:0;box-shadow:none;width:auto;height:196mm;
@@ -83,7 +92,7 @@ html,body{background:#8f8f8f;
 </head>
 <body>
 <div class="page">
-<div class="head"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx / TeX Live 2024 — レポート・論文の定番一式</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span></div></div>
+<div class="head"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx / TeX Live 2024 — レポート・論文の定番一式</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
 <div class="grid">
 <div class="sec sA"><b>A</b>土台とコンパイル</div>
 <div class="card cA"><div class="ct">コンパイル手順</div><div class="cc">uplatex main.tex
@@ -124,7 +133,7 @@ draft  fleqn  leqno</div><div class="cd">2段組／表題別ページ／横置�
 \usepackage{pxjahyper}</div><div class="cd">PDF のリンク・しおり。pxjahyper が和文しおりの文字化けを防ぐ</div></div>
 <div class="card cB"><div class="ct">URL の折り返し [url]</div><div class="cc">\usepackage{url}
 \url{https://example.com/}</div><div class="cd">長い URL を折り返し付きで組む</div></div>
-<div class="card cB"><div class="ct">その他の定番パッケージ</div><div class="cg"><span>booktabs</span><span>multirow</span><span>array</span><span>tabularx</span><span>enumitem</span><span>caption</span><span>subcaption</span><span>listings</span><span>jvlisting</span><span>siunitx</span><span>otf</span></div><div class="cd">\usepackage で読むだけ。使い方は E（箇条書き）・F（数式）・G（図・表）・H（コード・和文）の各カードを参照</div></div>
+<div class="card cB"><div class="ct">その他の定番パッケージ</div><div class="cg"><span>booktabs</span><span>multirow</span><span>array</span><span>tabularx</span><span>enumitem</span><span>caption</span><span>subcaption</span><span>listings</span><span>jvlisting</span><span>siunitx</span><span>cleveref</span><span>otf</span></div><div class="cd">\usepackage で読むだけ。使い方は E（箇条書き）・F（数式）・G（図・表）・H（コード・和文）の各カードを参照</div></div>
 <div class="sec sC"><b>C</b>文書構造と見出し</div>
 <div class="card cC"><div class="ct">表題</div><div class="cc">\title{題名}  \author{著者}
 \date{\today}
@@ -171,10 +180,10 @@ enumerate（番号）  description（語句）</div><div class="cd">記号／番
 \item[→] 本文
 \item[用語] 説明</div><div class="cd">[ ] でラベルを上書き。description では見出し語になる</div></div>
 <div class="card cE"><div class="ct">ネスト</div><div class="cc">入れ子は 4 段階まで</div><div class="cd">記号・番号は段ごとに自動で変化（•／–／*／· と 1. (a) i. A.）</div></div></div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>1 / 3</span></div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>1 / 4</span></div>
 </div>
 <div class="page">
-<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span></div></div>
+<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
 <div class="grid">
 <div class="sec sE"><b>E</b>箇条書き（続き）</div>
 <div class="card cE"><div class="ct">enumitem で書式指定</div><div class="cc">\begin{enumerate}[label=(\arabic*),%
@@ -193,6 +202,8 @@ noitemsep</div><div class="cd">nosep は項目間と前後の空きを全部ゼ�
   a^2+b^2=c^2
 \end{equation}</div><div class="cd">equation* は番号なし（amsmath が必要）</div></div>
 <div class="card cF"><div class="ct">番号の制御</div><div class="cc">\tag{A.1}    \notag    \nonumber</div><div class="cd">任意の式番号を付ける／その行だけ番号を消す</div></div>
+<div class="card cF"><div class="ct">式番号を節ごとに</div><div class="cc">\numberwithin{equation}{section}
+\numberwithin{figure}{section}</div><div class="cd">amsmath。(2.3) のように「節.通し番号」になる。章のある文書なら {chapter}</div></div>
 <div class="card cF"><div class="ct">複数行（揃える）</div><div class="cc">\begin{align}
   a &amp;= b + c \\
     &amp;= d
@@ -256,24 +267,32 @@ keepaspectratio</div><div class="cd">trim は左下右上の順に切り取り�
 <div class="card cG"><div class="ct">[表] 列指定</div><div class="cg"><span>l</span><span>c</span><span>r</span><span>p{30mm}</span><span>|</span><span>@{}</span><span>*{3}{c}</span></div><div class="cd">左／中央／右／折り返し幅指定／縦罫線／列間の空き指定／繰り返し</div></div>
 <div class="card cG"><div class="ct">[表] セルと行</div><div class="cc">A &amp; B &amp; C \\</div><div class="cd">&amp; で列区切り、\\ で行末</div></div>
 <div class="card cG"><div class="ct">[表] 罫線（標準）</div><div class="cc">\hline
-\cline{2-3}</div><div class="cd">全幅の横罫／2〜3 列目だけの横罫</div></div>
-<div class="card cG"><div class="ct">[表] 罫線（booktabs）</div><div class="cc">\toprule   \midrule   \bottomrule
-\cmidrule{2-3}</div><div class="cd">太さが整った 3 本線。縦罫線は使わないのが作法</div></div></div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>2 / 3</span></div>
+\cline{2-3}</div><div class="cd">全幅の横罫／2〜3 列目だけの横罫</div></div></div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>2 / 4</span></div>
 </div>
 <div class="page">
-<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span></div></div>
+<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
 <div class="grid">
 <div class="sec sG"><b>G</b>図・表（続き）</div>
+<div class="card cG"><div class="ct">[表] 罫線（booktabs）</div><div class="cc">\toprule   \midrule   \bottomrule
+\cmidrule{2-3}</div><div class="cd">太さが整った 3 本線。縦罫線は使わないのが作法</div></div>
 <div class="card cG"><div class="ct">[表] セルの結合</div><div class="cc">\multicolumn{2}{c}{見出し}
 \multirow{2}{*}{縦結合}</div><div class="cd">横結合は標準、縦結合は multirow パッケージ</div></div>
 <div class="card cG"><div class="ct">[表] 幅を指定する表</div><div class="cc">\begin{tabularx}{\linewidth}{lXr}
   … 
 \end{tabularx}</div><div class="cd">X 列が残り幅を自動で吸収する</div></div>
+<div class="card cG"><div class="ct">[表] 数値を小数点で揃える</div><div class="cc">\begin{tabular}{l S[table-format=2.3]}
+  試料 &amp; {質量 [g]} \\
+  A &amp; 12.345 \\  B &amp; 7.2 \\
+\end{tabular}</div><div class="cd">siunitx の S 列。見出しは { } で囲んで数値解釈を止める。table-format で整数部・小数部の桁を指定</div></div>
 <div class="sec sH"><b>H</b>参照・文献・コード・日本語・トラブル</div>
 <div class="card cH"><div class="ct">ラベルと参照</div><div class="cc">\label{sec:x}  →  \ref{sec:x}
 \eqref{eq:x}   \pageref{}   \autoref{}</div><div class="cd">\eqref は括弧付きの式番号、\autoref は「図 3」のように種別付き</div></div>
 <div class="card cH"><div class="ct">ラベル命名の作法</div><div class="cc">sec:   fig:   tab:   eq:</div><div class="cd">接頭辞で種別が分かるようにする</div></div>
+<div class="card cH"><div class="ct">種別付きで参照する [cleveref]</div><div class="cc">\usepackage{cleveref}   % hyperref の後
+\crefname{figure}{図}{図}
+\creflabelformat{equation}{(#2#1#3)}
+\cref{fig:x}  →  図 3</div><div class="cd">\ref と違い「図 3」「式 (2)」のように種別ごと出す。和文では \crefname で名前を定義する</div></div>
 <div class="card cH"><div class="ct">参照が ?? になる</div><div class="cc">もう一度コンパイルする</div><div class="cd">1 回目は .aux に書き出すだけ。latexmk なら自動</div></div>
 <div class="card cH"><div class="ct">脚注</div><div class="cc">\footnote{注}
 \footnotemark + \footnotetext{注}</div><div class="cd">表や minipage の中では後者に分けると確実</div></div>
@@ -315,13 +334,71 @@ jalpha   jabbrv</div><div class="cd">junsrt は出現順に番号を振る。和
 <div class="card cH"><div class="ct">画像が出ない・ずれる</div><div class="cc">ドライバ指定の不一致
 extractbb で .xbb を作る</div><div class="cd">dvipdfmx をクラスオプションで統一し、BB 不足を補う</div></div>
 <div class="card cH"><div class="ct">しおりが文字化け</div><div class="cc">\usepackage{pxjahyper}</div><div class="cd">hyperref の後に読み込む。upLaTeX + dvipdfmx の定番対策</div></div>
+<div class="card cH"><div class="ct">提出前にフォント埋め込み確認</div><div class="cc">pdffonts main.pdf</div><div class="cd">emb 列がすべて yes なら埋め込み済み。no があると提出先の環境で和文が出ない・別の字になる</div></div>
 <div class="card cH"><div class="ct">.aux 破損・原因不明のエラー</div><div class="cc">latexmk -C
 （その後に再コンパイル）</div><div class="cd">中間ファイルを全部消してやり直す</div></div>
 <div class="card cH"><div class="ct">引数なしマクロ</div><div class="cc">\newcommand{\R}{\mathbb{R}}</div><div class="cd">既存の名前と衝突するとエラーになる</div></div>
 <div class="card cH"><div class="ct">引数付きマクロ</div><div class="cc">\newcommand{\abs}[1]{\left|#1\right|}</div><div class="cd">[1] が引数の個数、#1 が 1 番目の引数</div></div>
 <div class="card cH"><div class="ct">再定義と演算子定義</div><div class="cc">\renewcommand{\labelitemi}{\textbullet}
 \DeclareMathOperator{\argmax}{arg\,max}</div><div class="cd">既存命令の上書き／立体の新しい数式演算子</div></div></div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>3 / 3</span></div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>3 / 4</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
+<div class="grid">
+<div class="sec sI"><b>I</b>数学記号の入力（記号 → コマンド）</div>
+<div class="card cI"><div class="ct">このページの読み方</div><div class="cc">記号 → 入力するコマンド
+★ … amssymb が必要</div><div class="cd">\usepackage{amsmath,amssymb} が前提。記号は $…$ か別行立ての数式の中でのみ使える</div></div>
+<div class="card cI"><div class="ct">ギリシャ文字（小文字）</div><div class="sy"><span><i>α</i><em>\alpha</em></span><span><i>β</i><em>\beta</em></span><span><i>γ</i><em>\gamma</em></span><span><i>δ</i><em>\delta</em></span><span><i>ϵ</i><em>\epsilon</em></span><span><i>ε</i><em>\varepsilon</em></span><span><i>ζ</i><em>\zeta</em></span><span><i>η</i><em>\eta</em></span><span><i>θ</i><em>\theta</em></span><span><i>ϑ</i><em>\vartheta</em></span><span><i>ι</i><em>\iota</em></span><span><i>κ</i><em>\kappa</em></span><span><i>λ</i><em>\lambda</em></span><span><i>μ</i><em>\mu</em></span><span><i>ν</i><em>\nu</em></span><span><i>ξ</i><em>\xi</em></span><span><i>π</i><em>\pi</em></span><span><i>ϖ</i><em>\varpi</em></span><span><i>ρ</i><em>\rho</em></span><span><i>ϱ</i><em>\varrho</em></span><span><i>σ</i><em>\sigma</em></span><span><i>ς</i><em>\varsigma</em></span><span><i>τ</i><em>\tau</em></span><span><i>υ</i><em>\upsilon</em></span><span><i>ϕ</i><em>\phi</em></span><span><i>φ</i><em>\varphi</em></span><span><i>χ</i><em>\chi</em></span><span><i>ψ</i><em>\psi</em></span><span><i>ω</i><em>\omega</em></span></div><div class="cd">o（オミクロン）はラテン文字の o をそのまま書く</div></div>
+<div class="card cI"><div class="ct">ギリシャ文字（大文字）</div><div class="sy"><span><i>Γ</i><em>\Gamma</em></span><span><i>Δ</i><em>\Delta</em></span><span><i>Θ</i><em>\Theta</em></span><span><i>Λ</i><em>\Lambda</em></span><span><i>Ξ</i><em>\Xi</em></span><span><i>Π</i><em>\Pi</em></span><span><i>Σ</i><em>\Sigma</em></span><span><i>Υ</i><em>\Upsilon</em></span><span><i>Φ</i><em>\Phi</em></span><span><i>Ψ</i><em>\Psi</em></span><span><i>Ω</i><em>\Omega</em></span></div><div class="cd">A B E… はラテン大文字で代用。斜体にするなら \varGamma 系（amsmath）</div></div>
+<div class="card cI"><div class="ct">四則・二項演算子</div><div class="sy"><span><i>±</i><em>\pm</em></span><span><i>∓</i><em>\mp</em></span><span><i>×</i><em>\times</em></span><span><i>÷</i><em>\div</em></span><span><i>⋅</i><em>\cdot</em></span><span><i>∗</i><em>\ast</em></span><span><i>⋆</i><em>\star</em></span><span><i>∘</i><em>\circ</em></span><span><i>∙</i><em>\bullet</em></span><span><i>⊕</i><em>\oplus</em></span><span><i>⊖</i><em>\ominus</em></span><span><i>⊗</i><em>\otimes</em></span><span><i>⊘</i><em>\oslash</em></span><span><i>⊙</i><em>\odot</em></span><span><i>†</i><em>\dagger</em></span><span><i>‡</i><em>\ddagger</em></span><span><i>∪</i><em>\cup</em></span><span><i>∩</i><em>\cap</em></span><span><i>∨</i><em>\vee</em></span><span><i>∧</i><em>\wedge</em></span><span><i>∖</i><em>\setminus</em></span><span><i>⊎</i><em>\uplus</em></span><span><i>⊔</i><em>\sqcup</em></span><span><i>⊓</i><em>\sqcap</em></span></div><div class="cd">掛け算の点は \cdot。全角の ＋ − × ÷ は数式に書かない</div></div>
+<div class="card cI"><div class="ct">関係子（大小・等号）</div><div class="sy"><span><i>≠</i><em>\neq</em></span><span><i>≤</i><em>\leq</em></span><span><i>≥</i><em>\geq</em></span><span><i>≪</i><em>\ll</em></span><span><i>≫</i><em>\gg</em></span><span><i>≡</i><em>\equiv</em></span><span><i>≈</i><em>\approx</em></span><span><i>≅</i><em>\cong</em></span><span><i>≃</i><em>\simeq</em></span><span><i>∼</i><em>\sim</em></span><span><i>≍</i><em>\asymp</em></span><span><i>∝</i><em>\propto</em></span><span><i>≐</i><em>\doteq</em></span><span><i>≺</i><em>\prec</em></span><span><i>≻</i><em>\succ</em></span><span><i>≼</i><em>\preceq</em></span><span><i>≽</i><em>\succeq</em></span><span><i>⊥</i><em>\perp</em></span><span><i>∥</i><em>\parallel</em></span></div><div class="cd">不等号は &lt;  &gt; をそのまま打てる。≤ ≥ はコマンドが要る</div></div>
+<div class="card cI"><div class="ct">和文の教科書で使う記号</div><div class="sy"><span><i>≦</i><em>\leqq★</em></span><span><i>≧</i><em>\geqq★</em></span><span><i>≒</i><em>\fallingdotseq★</em></span><span><i>∴</i><em>\therefore★</em></span><span><i>∵</i><em>\because★</em></span><span><i>∠</i><em>\angle</em></span><span><i>⊥</i><em>\perp</em></span><span><i>∥</i><em>\parallel</em></span><span><i>△</i><em>\triangle</em></span><span><i>∽</i><em>\backsim★</em></span><span><i>≡</i><em>\equiv</em></span><span><i>°</i><em>^\circ</em></span></div><div class="cd">日本の教科書の ≦ ≧ は \leqq \geqq（★は amssymb）。合同は \equiv、相似は \backsim</div></div>
+<div class="card cI"><div class="ct">集合</div><div class="sy"><span><i>∈</i><em>\in</em></span><span><i>∉</i><em>\notin</em></span><span><i>∋</i><em>\ni</em></span><span><i>⊂</i><em>\subset</em></span><span><i>⊃</i><em>\supset</em></span><span><i>⊆</i><em>\subseteq</em></span><span><i>⊇</i><em>\supseteq</em></span><span><i>⊊</i><em>\subsetneq★</em></span><span><i>∅</i><em>\emptyset</em></span><span><i>∅</i><em>\varnothing★</em></span><span><i>ℕ</i><em>\mathbb{N}★</em></span><span><i>ℤ</i><em>\mathbb{Z}★</em></span><span><i>ℚ</i><em>\mathbb{Q}★</em></span><span><i>ℝ</i><em>\mathbb{R}★</em></span><span><i>ℂ</i><em>\mathbb{C}★</em></span></div><div class="cd">数の集合は \mathbb（amssymb）。空集合は丸い \varnothing の方が読みやすい</div></div>
+<div class="card cI"><div class="ct">否定（斜線付き）</div><div class="sy"><span><i>≠</i><em>\neq</em></span><span><i>∉</i><em>\notin</em></span><span><i>≰</i><em>\nleq★</em></span><span><i>≱</i><em>\ngeq★</em></span><span><i>∤</i><em>\nmid★</em></span><span><i>⊄</i><em>\nsubseteq★</em></span><span><i>∄</i><em>\nexists★</em></span></div><div class="cd">専用コマンドが無い記号は \not を前に置く（例 \not\equiv）</div></div>
+<div class="card cI"><div class="ct">矢印</div><div class="sy"><span><i>→</i><em>\to</em></span><span><i>←</i><em>\leftarrow</em></span><span><i>↔</i><em>\leftrightarrow</em></span><span><i>⟶</i><em>\longrightarrow</em></span><span><i>⇒</i><em>\Rightarrow</em></span><span><i>⇐</i><em>\Leftarrow</em></span><span><i>⇔</i><em>\Leftrightarrow</em></span><span><i>⟹</i><em>\Longrightarrow</em></span><span><i>↦</i><em>\mapsto</em></span><span><i>↑</i><em>\uparrow</em></span><span><i>↓</i><em>\downarrow</em></span><span><i>↗</i><em>\nearrow</em></span><span><i>↘</i><em>\searrow</em></span><span><i>⇀</i><em>\rightharpoonup</em></span><span><i>⇌</i><em>\rightleftharpoons</em></span></div><div class="cd">写像は \to、含意は \Rightarrow。矢印の上に字を乗せるなら \xrightarrow{f}（amsmath）</div></div>
+<div class="card cI"><div class="ct">大型演算子</div><div class="sy"><span><i>∑</i><em>\sum</em></span><span><i>∏</i><em>\prod</em></span><span><i>∐</i><em>\coprod</em></span><span><i>∫</i><em>\int</em></span><span><i>∬</i><em>\iint</em></span><span><i>∭</i><em>\iiint</em></span><span><i>∮</i><em>\oint</em></span><span><i>⋃</i><em>\bigcup</em></span><span><i>⋂</i><em>\bigcap</em></span><span><i>⨆</i><em>\bigsqcup</em></span><span><i>⋁</i><em>\bigvee</em></span><span><i>⋀</i><em>\bigwedge</em></span><span><i>⨁</i><em>\bigoplus</em></span><span><i>⨂</i><em>\bigotimes</em></span></div><div class="cd">範囲は \sum_{i=1}^{n}。インラインでは上下に付かないので \limits で強制</div></div>
+<div class="card cI"><div class="ct">論理・証明</div><div class="sy"><span><i>∀</i><em>\forall</em></span><span><i>∃</i><em>\exists</em></span><span><i>∄</i><em>\nexists★</em></span><span><i>¬</i><em>\neg</em></span><span><i>∧</i><em>\land</em></span><span><i>∨</i><em>\lor</em></span><span><i>⇒</i><em>\Rightarrow</em></span><span><i>⟺</i><em>\iff</em></span><span><i>∴</i><em>\therefore★</em></span><span><i>∵</i><em>\because★</em></span><span><i>⊢</i><em>\vdash</em></span><span><i>⊨</i><em>\models</em></span><span><i>□</i><em>\square★</em></span><span><i>∎</i><em>\blacksquare★</em></span></div><div class="cd">証明の終わりは \blacksquare か amsthm の \qedhere</div></div>
+<div class="card cI"><div class="ct">微分・解析</div><div class="sy"><span><i>∂</i><em>\partial</em></span><span><i>∇</i><em>\nabla</em></span><span><i>∞</i><em>\infty</em></span><span><i>′</i><em>'</em></span><span><i>″</i><em>''</em></span><span><i>ℓ</i><em>\ell</em></span><span><i>ℏ</i><em>\hbar</em></span><span><i>ℜ</i><em>\Re</em></span><span><i>ℑ</i><em>\Im</em></span><span><i>lim</i><em>\lim</em></span><span><i>sup</i><em>\sup</em></span><span><i>inf</i><em>\inf</em></span><span><i>∫</i><em>\int</em></span></div><div class="cd">微分の d は立体で \mathrm{d}x。極限は \lim_{n\to\infty}</div></div>
+<div class="card cI"><div class="ct">省略記号</div><div class="sy"><span><i>…</i><em>\dots</em></span><span><i>⋯</i><em>\cdots</em></span><span><i>⋮</i><em>\vdots</em></span><span><i>⋱</i><em>\ddots</em></span><span><i>…</i><em>\ldots</em></span></div><div class="cd">\dots は前後から高さを判断（amsmath）。横一列は \cdots、行列の縦は \vdots</div></div>
+<div class="card cI"><div class="ct">括弧・絶対値</div><div class="sy"><span><i>⟨</i><em>\langle</em></span><span><i>⟩</i><em>\rangle</em></span><span><i>|</i><em>\lvert</em></span><span><i>‖</i><em>\lVert</em></span><span><i>⌊</i><em>\lfloor</em></span><span><i>⌋</i><em>\rfloor</em></span><span><i>⌈</i><em>\lceil</em></span><span><i>⌉</i><em>\rceil</em></span><span><i>{</i><em>\{</em></span><span><i>}</i><em>\}</em></span></div><div class="cd">中身に合わせて伸ばすなら \left( … \right)。片側だけなら \right.</div></div>
+<div class="card cI"><div class="ct">文字の上下に付ける</div><div class="cg"><span>\hat{x}</span><span>\bar{x}</span><span>\vec{x}</span><span>\dot{x}</span><span>\ddot{x}</span><span>\tilde{x}</span><span>\check{x}</span><span>\acute{x}</span><span>\grave{x}</span><span>\widehat{ABC}</span><span>\widetilde{ABC}</span><span>\overline{AB}</span><span>\underline{x}</span><span>\overrightarrow{AB}</span><span>\overbrace{}^{}</span><span>\underbrace{}_{}</span></div><div class="cd">2 文字以上に掛けるときは \wide… / \over… 系。ベクトルは \vec か太字 \bm</div></div>
+<div class="card cI"><div class="ct">数式用の書体</div><div class="cg"><span>\mathrm{}</span><span>\mathit{}</span><span>\mathbf{}</span><span>\mathsf{}</span><span>\mathtt{}</span><span>\mathcal{F}</span><span>\mathbb{R}★</span><span>\mathfrak{g}★</span><span>\bm{x}</span><span>\boldsymbol{x}</span></div><div class="cd">単位・関数名・微分の d は立体 \mathrm。ベクトル・行列の太字斜体は \bm（bm）</div></div>
+<div class="card cI"><div class="ct">角度・単位・パーセント</div><div class="cc">30^\circ        25^\circ\mathrm{C}
+50\%            \qty{9.8}{\meter\per\second\squared}</div><div class="cd">度は ^\circ。単位付きの数値は siunitx の \qty が確実（数値と単位の間を自動で空ける）</div></div>
+<div class="card cI"><div class="ct">記号の間隔がおかしいとき</div><div class="cc">a \mathbin{\odot} b     （演算子扱い）
+a \mathrel{:=} b        （関係子扱い）
+\operatorname{sgn} x    （関数名）</div><div class="cd">自作記号は種類を宣言しないと前後の空きが崩れる。f\colon A\to B の : は \colon</div></div>
+<div class="card cI"><div class="ct">本文の中に記号を出す</div><div class="cc">気温は $25^\circ\mathrm{C}$ だった。
+\textpm   \textdegree   \texttimes</div><div class="cd">記号は数式モード専用。本文に 1 字だけ出すなら $…$ で囲むか \text… 系を使う</div></div>
+<div class="card cI"><div class="ct">記号が見つからないとき</div><div class="cc">texdoc symbols
+texdoc amssymb
+detexify.kirelabs.org</div><div class="cd">texdoc symbols は約 1 万 4 千個の記号一覧。Detexify は手書きした形からコマンドを探せる</div></div>
+<div class="card cI"><div class="ct">記号の読み方（名前で探す）</div><div class="sy"><span><i>∈</i><em>属する</em></span><span><i>∀</i><em>任意の</em></span><span><i>∃</i><em>存在する</em></span><span><i>∂</i><em>偏微分</em></span><span><i>∇</i><em>ナブラ</em></span><span><i>∞</i><em>無限大</em></span><span><i>∝</i><em>比例</em></span><span><i>≡</i><em>合同</em></span><span><i>⊂</i><em>含まれる</em></span><span><i>∴</i><em>ゆえに</em></span><span><i>∵</i><em>なぜなら</em></span><span><i>∑</i><em>総和</em></span><span><i>∏</i><em>総乗</em></span><span><i>∫</i><em>積分</em></span><span><i>⊥</i><em>垂直</em></span><span><i>∥</i><em>平行</em></span><span><i>≒</i><em>ほぼ等しい</em></span></div><div class="cd">名前がわかればコマンドも探せる。記号一覧は英語名で並ぶので forall・partial などの語で引く</div></div>
+<div class="card cI"><div class="ct">コピペした数式が通らない</div><div class="cc">−（U+2212）  ×  ÷  ′  ”  全角空白
+↓ 半角のコマンドに直す
+-  \times  \div  '  ''  （半角空白）</div><div class="cd">Web や Word からコピーすると全角記号・特殊記号が混じる。エラーか文字化けの原因で見つけにくい</div></div>
+<div class="card cI"><div class="ct">ベクトル・行列でよく使う記法</div><div class="cc">A^{\top}        \lVert x\rVert
+\langle x,y\rangle   \operatorname{rank} A
+\bm{x}          \overline{z}</div><div class="cd">転置は A^{\top}（\mathsf{T} を使う流儀も）。ノルムは \lVert、内積は \langle（amsmath）</div></div>
+<div class="card cI"><div class="ct">確率・統計でよく使う記法</div><div class="cc">\bar{x}   \hat{\theta}   \sigma^{2}
+X \sim N(\mu, \sigma^{2})
+\mathbb{E}[X]   \Pr(X \leq x)</div><div class="cd">標本平均は \bar{x}、推定値は \hat{}。「従う」は \sim</div></div>
+<div class="card cI"><div class="ct">和文の記号</div><div class="cc">※ 〒 ℃ ○ △ □ ★ 〜 ・ …
+\ajMaru{1}    \ajKakko{1}</div><div class="cd">和文記号はそのまま打てる。丸数字・括弧数字は otf の命令で出す（①②は環境依存なので避ける）</div></div>
+<div class="card cI"><div class="ct">異体字・キーボードに無い字</div><div class="cc">\UTF{9DD7}   （鷗）
+\CID{1481}</div><div class="cd">otf パッケージ。Unicode の符号位置を 16 進で指定する。髙・﨑 などの人名用の字に</div></div>
+<div class="card cI"><div class="ct">エディタで楽に入力する</div><div class="cc">VS Code + LaTeX Workshop
+  \ を打つ → コマンド候補
+  数式にカーソル → プレビュー</div><div class="cd">よく使う記号はスニペット登録が早い。数式プレビューで括弧の対応も確認できる</div></div>
+<div class="card cI"><div class="ct">\text と \mathrm の使い分け</div><div class="cc">\text{ただし }x&gt;0      （和文・文章）
+\mathrm{d}x  \mathrm{km}   （単位・立体）
+\operatorname{sgn} x   （関数名）</div><div class="cd">数式の中の和文は \text、単位や微分の d は \mathrm。直に打つと斜体になり空きも崩れる</div></div>
+<div class="card cI"><div class="ct">よくある入力ミス</div><div class="cc">$$ … $$        → \[ … \]
+x_12           → x_{12}
+\left( だけ    → \right) と対で</div><div class="cd">添字・べき乗は 2 文字以上なら必ず { }。\left と \right は必ず対にする（片側は \right.）</div></div>
+</div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>4 / 4</span></div>
 </div>
 </body>
 </html>

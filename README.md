@@ -1,6 +1,6 @@
 # チートシート
 
-授業で配布する印刷教材です。macOS の操作と C言語の文法と upLaTeX の組版を、それぞれ A4横 3 枚に、Node.js による Web アプリ開発を A4横 4 枚に、Markdown の書き方と Mermaid の図を A4横 6 枚にまとめています。
+授業で配布する印刷教材です。macOS の操作と C言語の文法を A4横 3 枚に、upLaTeX の組版と Node.js による Web アプリ開発を A4横 4 枚に、Markdown の書き方と Mermaid の図を A4横 6 枚にまとめています。
 
 | シート | 出力ファイル | 構成 |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | C言語 | `c_lang_cheatsheet_light.html` | 3ページ・47カード・5段組 |
 | Node.js Webアプリ開発 | `node_cheatsheet_light.html` | 4ページ・53カード・5段組 |
 | Markdown（GitHub）と Mermaid | `markdown_cheatsheet_light.html` | 6ページ・58カード・5段組 |
-| upLaTeX | `tex_cheatsheet_light.html` | 3ページ・112カード・5段組 |
+| upLaTeX | `tex_cheatsheet_light.html` | 4ページ・145カード・5段組 |
 
 いずれも外部 CDN を参照しない単一ファイルです。ブラウザで開いてそのまま印刷できます。
 
@@ -23,7 +23,7 @@
 - 余白: **なし**（`@page{size:A4 landscape;margin:7mm}` で内側に余白を確保済み）
 - **背景のグラフィック: オン**（カテゴリの色帯が出ません）
 
-枚数はシートごとに違います。macOS・C言語・upLaTeX が **A4横 3 ページ**、Node.js が **A4横 4 ページ**、Markdown が **A4横 6 ページ**です。
+枚数はシートごとに違います。macOS・C言語 が **A4横 3 ページ**、upLaTeX・Node.js が **A4横 4 ページ**、Markdown が **A4横 6 ページ**です。
 
 配布用は `macos_cheatsheet_light.html` と `c_lang_cheatsheet_light.html` と `node_cheatsheet_light.html` と `markdown_cheatsheet_light.html` と `tex_cheatsheet_light.html` を使ってください。`macos_cheatsheet.html` は画面で見るためのダーク版です。
 
@@ -66,6 +66,7 @@ Mermaid は、GitHub の描画器が mermaid **v12.2.0** であることを ```m
 1. 土台とプリアンブル（土台とコンパイル / 文書クラスとプリアンブル / 文書構造と見出し / 文字装飾・段落・特殊文字 / 箇条書き）
 2. 本文を組む（箇条書きの続き / 数式 / 図・表）
 3. 仕上げと引くための1枚（図・表の続き / 相互参照・脚注 / 参考文献 / ソースコード / 日本語組版 / トラブル対処 / 自作マクロ）
+4. 数学記号の逆引き（記号 → コマンド。ギリシャ文字 / 演算子 / 関係子 / 集合 / 矢印 / 大型演算子 / 論理 / 解析 / 書体 / 入力のコツ）
 
 pdfLaTeX / LuaLaTeX 固有の書き方（`\usepackage[utf8]{inputenc}` など）は意図的に載せていません。収録項目の一覧は `tex_plan.md` にあります。
 
