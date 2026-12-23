@@ -1,4 +1,4 @@
-// Node.js Webアプリ開発チートシート(A4横・5段組・4ページ)を生成する
+// Node.js Webアプリ開発チートシート(A4横・5段組・5ページ)を生成する
 // 生成方式と CSS は build_c_cheatsheet.js(ライト1枚出力)に揃え、
 // カード見出しの絵文字(ICON)は build_macos_cheatsheet.js の流儀に合わせている
 //   .page / .head / .legend / .grid / .sec / .card / .ct / .cc / .kv / .tb / .cw / .cd / .foot
@@ -120,15 +120,15 @@ node -v                 # 今の版
 nodebrew install stable # 最新を追加
 nodebrew use stable     # 切り替え
 node -v                 # 新しい版
-nodebrew uninstall v26.4.0  # 削除`, 'sh'),
-  CD('古い版は消さなくてよい。`nodebrew use v26.4.0` でいつでも戻せる'),
+nodebrew uninstall v24.9.0  # 古い版を消す`, 'sh'),
+  CD('消さずに残しておけば、`nodebrew use v24.9.0` のように版を指定して前の版に戻せる'),
   CW('`use` は全ターミナル共通。開いている他のウインドウの node も切り替わる')),
 
 C('A', 'npm の基本',
   KV(['npm init -y', '`package.json` を作る(最初に1回)', 'm'],
      ['npm install express', 'ライブラリを入れる(`npm i` と略せる)', 'm'],
      ['npm install -D nodemon', '開発中だけ使うものを入れる'],
-     ['npm install', '`package.json` の全部を入れる(受け取ったら)', 'm'],
+     ['npm install', '`package.json` にある全部を入れる(人から受け取ったとき)', 'm'],
      ['npm outdated / update', '新しい版の確認 / `^` の範囲で更新'],
      ['npm run 名前', '`scripts` の名前のコマンドを実行', 'm'],
      ['npm start', '`scripts.start` を実行(`run` 不要)'],
@@ -293,6 +293,21 @@ const name = 'Node';
      ['String(42)', '数値 → 文字列']),
   CD("`'…'` と `\"…\"` は同じ意味。変数を埋め込むときはバッククォートで囲む(JIS キーボードでは Shift+@)")),
 
+C('C', '日付と時刻(Date)',
+  CC(`
+const d = new Date();   // 今の日時
+d.toLocaleString('ja-JP');
+// '2026/12/23 16:30:00'
+d.toISOString();
+// '2026-12-23T07:30:00.000Z'
+Date.now();             // 1970年からのミリ秒`),
+  KV(['new Date()', '今の日時', 'm'],
+     ["toLocaleString('ja-JP')", '日本の表記の文字列に', 'm'],
+     ['toISOString()', '記録・並べ替え向き(UTC)'],
+     ['getFullYear() / getDate()', '年 / 日'],
+     ['Date.now()', '経過時間の計測に(ミリ秒)']),
+  CW('`getMonth()` は **0〜11**(1月が `0`)。`+1` を忘れない')),
+
 C('C', '比較と真偽値',
   KV(['=== / !==', '型も含めて比較。こちらを使う', 'm'],
      ['== / !=', '型を変換して比較。`0 == ""` が `true` になるので使わない'],
@@ -422,6 +437,39 @@ const all = [...a1, ...a2]; // 連結`),
   KV(['const { id } = req.params;', 'Express でよく使う形', 'm'],
      ['const { name } = req.body;', 'フォームの値を取り出す', 'm'])),
 
+C('D', '参照とコピー(C との最大の違い)',
+  CC(`
+const a = [1, 2];
+const b = a;       // 同じ配列を指すだけ
+b.push(3);
+a;                 // [1, 2, 3] ← a も変わる
+
+const c = [...a];  // コピーを作る
+const o2 = { ...o, age: 21 };`),
+  KV(['数値・文字列', '値がコピーされる(C と同じ)'],
+     ['配列・オブジェクト', '**参照**が渡る。代入してもコピーではない', 'm'],
+     ['[...a] / { ...o }', '1段だけのコピー(浅いコピー)', 'm'],
+     ['structuredClone(o)', '入れ子ごとコピーする', 'p']),
+  CW('関数に渡した配列を中で `push` `sort` すると、呼び出し元の配列も変わる')),
+
+C('D', 'クラス(class)',
+  CC(`
+class Student {
+  constructor(name, score) {
+    this.name = name;
+    this.score = score;
+  }
+  pass() { return this.score >= 60; }
+}
+const s = new Student('Ken', 85);
+s.pass();          // true`),
+  KV(['constructor', '`new` のときに呼ばれる', 'm'],
+     ['this', 'その個体(インスタンス)自身', 'm'],
+     ['extends / super', '継承 / 親の呼び出し'],
+     ['#count', '外から触れない項目(private)', 'p']),
+  CD('中身は「オブジェクト + メソッド」。小さなデータなら `{ }` のままでよい'),
+  CW('メソッドをそのままコールバックに渡すと `this` が外れる。`() => s.pass()` と包む')),
+
 C('D', '例外処理(try / catch)',
   CC(`
 try {
@@ -435,17 +483,6 @@ try {
 // 自分で例外を投げる
 throw new Error('不正な値です');`),
   CD('例外を捕まえないとプログラムはその場で終了する(サーバなら停止)')),
-
-/* ---- H トラブル対処(p2 の空きに置く。JS 全般のデバッグ) ---- */
-C('H', 'デバッグのコツ',
-  KV(['エラーの1行目', 'まず `Error:` の行と、その下の `at … app.js:12:5`(12行目)を見る', 'm'],
-     ['console.log', '途中の値を表示して、どこまで想定どおりか確かめる', 'm'],
-     ['JSON.stringify(x, null, 2)', 'オブジェクトの中身を見やすく表示'],
-     ['ターミナル', 'サーバ(Node)側のエラーが出る場所'],
-     ['⌥⌘I', 'ブラウザ側。Console = JS のエラー、Network = 通信とステータス'],
-     ['curl -i URL', 'ブラウザを使わずに応答を確かめる(`-X POST -d \'name=Taro\'` で POST)']),
-  CD('エラー文はそのままコピーして検索する。自分のパスやファイル名の部分は除く'),
-  CW("zsh では `curl localhost:3000/search?q=node` が `no matches found` になる。`?` を含む URL は `'…'` で囲む")),
 
 /* ---- E 非同期処理 ---- */
 C('E', '同期と非同期(待たずに次へ進む)',
@@ -476,7 +513,8 @@ function cb(err, data) {
   console.log(data);
 }
 console.log('こちらが先に表示される');`),
-  CD('`cb` のように「終わったら呼んでもらう関数」をコールバックと呼ぶ。普通はアロー関数で直接書く。第1引数がエラー、第2引数が結果(Node の約束)。入れ子が深くなりやすい(コールバック地獄)ので、新しく書くなら Promise / async を使う')),
+  CD('`cb` のように「終わったら呼んでもらう関数」をコールバックと呼ぶ。**第1引数がエラー、第2引数が結果**、というのが Node の約束'),
+  CD('普通は `cb` に名前を付けず、アロー関数で直接書く。入れ子が深くなりやすい(コールバック地獄)ので、新しく書くなら Promise / async を使う')),
 
 C('E', 'Promise',
   CC(`
@@ -585,6 +623,35 @@ fs.existsSync(file) // 有無 true/false`),
      ['__dirname', 'このファイルがあるフォルダ']),
   CW('`"data.txt"` とだけ書くと「node を実行した場所」が基準になる。`path.join(__dirname, …)` で書く')),
 
+C('F', 'process(実行環境の情報)',
+  CC(`
+// node app.js 3 5
+const args = process.argv.slice(2);
+console.log(args);    // ['3', '5']
+const n = Number(args[0]);   // 3`),
+  KV(['process.argv', '`[node, ファイル, …引数]` の配列', 'm'],
+     ['slice(2)', '自分で渡した引数だけ取り出す', 'm'],
+     ['Number(…)', '引数は文字列。計算の前に変換する'],
+     ['process.env.PORT', '環境変数(`PORT=4000 node app.js`)', 'm'],
+     ['process.exit(1)', '終了コードを指定して終わる', 'p']),
+  CD('C の `main(int argc, char *argv[])` にあたる。並びが違うので `slice(2)` が要る')),
+
+C('F', 'データを保存する',
+  CC(`
+const fs = require('fs');
+const FILE = 'data.json';
+// 保存する
+fs.writeFileSync(FILE,
+  JSON.stringify(items, null, 2));
+// 読み込む
+const t = fs.readFileSync(FILE, 'utf8');
+const saved = JSON.parse(t);`),
+  KV(['変数だけ', 'サーバを止めると消える', 'm'],
+     ['JSON ファイル', '件数が少ないうちはこれで十分', 'm'],
+     ['SQLite', '検索・並べ替えが要るなら。`node:sqlite` が Node 22 以降は組み込み'],
+     ['DB サーバ', 'MySQL・PostgreSQL は別に立てる', 'p']),
+  CW('サーバの処理中に `…Sync` を使うと、その間すべての通信が止まる。`fs/promises` の `await` 版にする')),
+
 C('F', 'HTTP の基礎(リクエストとレスポンス)',
   KV(['http://', '**スキーム** 通信の方式'],
      ['localhost', '**ホスト** 自分の Mac(`127.0.0.1`)'],
@@ -621,10 +688,9 @@ C('F', 'メソッドとステータスコード',
 
 C('F', 'fetch(API を呼ぶ)',
   CC(`
-const url = 'http://localhost:3000' +
-            '/api/items';
+const api = 'http://localhost:3000';
 // GET: JSON を受け取る
-const res = await fetch(url);
+const res = await fetch(api + '/items');
 if (!res.ok) throw new Error('失敗');
 const items = await res.json();
 // POST: JSON を送る
@@ -632,7 +698,7 @@ const headers = {
   'Content-Type': 'application/json',
 };
 const data = { name: 'pen' };
-await fetch(url, {
+await fetch(api + '/items', {
   method: 'POST',
   headers,
   body: JSON.stringify(data),
@@ -659,7 +725,7 @@ app.listen(PORT, (err) => {
     \`http://localhost:\${PORT}\`);
 });`),
   CD('`npm install express` で 5.3.0 が入る(2026年10月時点)。`node app.js` で起動。ES Modules なら1行目を `import express from \'express\';`'),
-  CW('Express 5 は起動の失敗を `err` で渡す。受け取らないと、ポート使用中でも黙って終了する')),
+  CW('Express 5 は起動の失敗を `err` で渡す。`err` を受け取らないコールバックを書くと、ポートが空いていなくても「起動しました」と表示して黙って終わる')),
 
 C('G', 'ルーティング',
   CC(`
@@ -677,6 +743,25 @@ app.get('/search', (req, res) => {
      ['/files/*path', '残り全部 → `req.params.path` は配列', 'p']),
   CD('上から順に照合し、最初に合ったものが処理する。`app.post` / `app.put` / `app.delete` も同じ形'),
   CW('Express 5 では `app.get("*", …)` はエラー(`Missing parameter name at index 1: *`)。404 は最後の `app.use` で書く')),
+
+C('G', 'ルートを分ける(Router)',
+  CC(`
+// routes/users.js
+const express = require('express');
+const router = express.Router();
+
+router.get('/', list);     // /users
+router.get('/:id', show);  // /users/42
+module.exports = router;`),
+  CC(`
+// app.js
+const users =
+  require('./routes/users');
+app.use('/users', users);`),
+  KV(['express.Router()', '小さな app。ルートをまとめる', 'm'],
+     ["app.use('/users', r)", 'その中では `/users` を省いて書く', 'm'],
+     ['routes/', '`views/` `public/` と同じ階層に置く']),
+  CD('`app.js` が長くなったら分ける。ミドルウェアも `router.use(…)` でその中だけに掛けられる')),
 
 C('G', 'req と res',
   KV(['req.params', 'パスの `:id` などの値', 'm'],
@@ -747,6 +832,30 @@ app.post('/login', (req, res) => {
   CD('どちらも Express に組み込み(`body-parser` は不要)'),
   CW("書き忘れると `req.body` が `undefined` になり `TypeError: Cannot read properties of undefined (reading 'name')`")),
 
+C('G', 'ログイン状態を保つ(セッション)',
+  CC(`
+npm install express-session`, 'sh'),
+  CC(`
+const session =
+  require('express-session');
+app.use(session({
+  secret: process.env.SECRET,
+  resave: false,
+  saveUninitialized: false,
+}));
+// ログインできたら
+req.session.user = name;
+// 各ページで確かめる
+if (!req.session.user) {
+  return res.redirect('/login');
+}`),
+  KV(['Cookie', 'ブラウザに預ける小さな印。毎回送られる'],
+     ['セッション', '印に対応する中身をサーバ側に持つ', 'm'],
+     ['req.session', '書けば保存され、次の通信でも読める', 'm'],
+     ['req.session.destroy()', 'ログアウト']),
+  CW('既定の保存先はメモリ。サーバを再起動するとログイン状態は消える(授業では十分)'),
+  CD('`secret` は `.env` に書く。パスワードはそのまま保存せず、ハッシュ化(`bcrypt`)したものを比べる')),
+
 C('G', 'テンプレート(EJS)',
   CC(`
 app.set('view engine', 'ejs');
@@ -811,6 +920,16 @@ npm run dev        # 保存のたびに再起動`, 'sh'),
   CW('`nodemon` とだけ打つと `zsh: command not found: nodemon`。`npm run dev` か `npx nodemon` で')),
 
 /* ---- H トラブル対処 ---- */
+C('H', 'デバッグのコツ',
+  KV(['エラーの1行目', 'まず `Error:` の行と、その下の `at … app.js:12:5`(12行目)を見る', 'm'],
+     ['console.log', '途中の値を表示して、どこまで想定どおりか確かめる', 'm'],
+     ['JSON.stringify(x, null, 2)', 'オブジェクトの中身を見やすく表示'],
+     ['ターミナル', 'サーバ(Node)側のエラーが出る場所'],
+     ['⌥⌘I', 'ブラウザ側。Console = JS のエラー、Network = 通信とステータス'],
+     ['curl -i URL', 'ブラウザを使わずに応答を確かめる(`-X POST -d \'name=Taro\'` で POST)']),
+  CD('エラー文はそのままコピーして検索する。自分のパスやファイル名の部分は除く'),
+  CW("zsh では `curl localhost:3000/search?q=node` が `no matches found` になる。`?` を含む URL は `'…'` で囲む")),
+
 C('H', '起動時のエラー',
   ER(['Error: listen EADDRINUSE: address already in use :::3000',
       'そのポートは使用中。前に起動したサーバが残っている → B の `lsof` で探して止める'],
@@ -843,6 +962,24 @@ C('H', 'npm のエラー',
      ['npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/…',
       'パッケージ名の誤り'])),
 
+C('H', 'テストと提出前の確認',
+  CC(`
+// math.test.js
+const test = require('node:test');
+const assert = require('node:assert');
+test('add', () => {
+  assert.strictEqual(add(2, 3), 5);
+});`),
+  CC(`
+node --test   # *.test.js を実行
+npm ci        # lock のとおりに入れ直す
+npm audit     # 既知の脆弱性を調べる`, 'sh'),
+  KV(['node --test', 'Node 組み込み。入れるものは無い', 'm'],
+     ['assert.strictEqual', '`===` で比べる(C の `assert` と同じ考え方)'],
+     ['npm ci', '`package-lock.json` のとおりに入れ直す'],
+     ['npm audit fix', '直せるものだけ更新する', 'p']),
+  CD('提出の前に、別のフォルダへ複製して `npm ci` → `node --test` → `node app.js` が通るか確かめる')),
+
 ];
 
 /* ================= カードの見出しアイコン ================= */
@@ -867,7 +1004,9 @@ const ICON = {
   'テンプレート(EJS)': '🎨', '404 とエラー処理': '🛑', '.env と環境変数': '🔐',
   'nodemon(保存したら自動で再起動)': '♻️',
   '起動時のエラー': '🚨', '動かしている最中のエラー': '🐛', 'npm のエラー': '📦',
-  'デバッグのコツ': '🔎',
+  'デバッグのコツ': '🔎', 'テストと提出前の確認': '🧪',
+  '日付と時刻(Date)': '📅', '参照とコピー(C との最大の違い)': '📎', 'クラス(class)': '🏗️',
+  'データを保存する': '🗄️', 'ルートを分ける(Router)': '🚏', 'ログイン状態を保つ(セッション)': '🔑',
 };
 
 const cardHtml = c => {
@@ -877,7 +1016,7 @@ const cardHtml = c => {
 
 /* ================= ページ分割 ================= */
 // 各ページに載せるカード枚数。合計が CARDS.length と一致していること
-const SPLIT = [14, 14, 12, 13];
+const SPLIT = [14, 13, 12, 10, 12];
 
 const TITLE = 'Node.js Webアプリ開発チートシート';
 const SUB = 'macOS / Node.js v26 / npm 11 / Express 5.3 — 環境構築・UNIX・JavaScript・非同期・Express';
@@ -892,7 +1031,8 @@ const ROLE = [
   'このページ＝最初に環境を整えるとき。Homebrew・nodebrew・npm と UNIX コマンド',
   'このページ＝JavaScript を書くとき。C言語との違いに注意',
   'このページ＝非同期処理と Node.js の作法。import / require で詰まったら',
-  'このページ＝Express で作るとき・エラーが出たとき',
+  'このページ＝ファイルと HTTP、Express を組み立てるとき',
+  'このページ＝ログイン・画面を作るとき・エラーが出たとき',
 ];
 
 const total = SPLIT.reduce((a, b) => a + b, 0);

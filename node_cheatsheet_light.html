@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>[ライト] Node.js Webアプリ開発チートシート(macOS / Express 5)</title>
-<meta name="description" content="Homebrew・nodebrew・npm による環境構築、UNIX コマンド、JavaScript の基本文法、非同期処理、Node.js の作法、Express の基本とトラブル対処をまとめたA4横4ページのチートシート(ライトモード)。">
+<meta name="description" content="Homebrew・nodebrew・npm による環境構築、UNIX コマンド、JavaScript の基本文法、非同期処理、Node.js の作法、Express の基本とトラブル対処をまとめたA4横5ページのチートシート(ライトモード)。">
 <style>
 :root{
   --cA: #1a4fa0;
@@ -163,8 +163,8 @@ which node  <span class="cm"># ~/.nodebrew/… なら OK</span></div><div class=
 nodebrew install stable <span class="cm"># 最新を追加</span>
 nodebrew use stable     <span class="cm"># 切り替え</span>
 node -v                 <span class="cm"># 新しい版</span>
-nodebrew uninstall v26.4.0  <span class="cm"># 削除</span></div><div class="cd">古い版は消さなくてよい。<code>nodebrew use v26.4.0</code> でいつでも戻せる</div><div class="cw"><code>use</code> は全ターミナル共通。開いている他のウインドウの node も切り替わる</div></div>
-<div class="card cA"><div class="ct"><i class="ic">📦</i>npm の基本</div><div class="kv"><div class="m"><b>npm init -y</b><span><code>package.json</code> を作る(最初に1回)</span></div><div class="m"><b>npm install express</b><span>ライブラリを入れる(<code>npm i</code> と略せる)</span></div><div><b>npm install -D nodemon</b><span>開発中だけ使うものを入れる</span></div><div class="m"><b>npm install</b><span><code>package.json</code> の全部を入れる(受け取ったら)</span></div><div><b>npm outdated / update</b><span>新しい版の確認 / <code>^</code> の範囲で更新</span></div><div class="m"><b>npm run 名前</b><span><code>scripts</code> の名前のコマンドを実行</span></div><div><b>npm start</b><span><code>scripts.start</code> を実行(<code>run</code> 不要)</span></div><div><b>npx 名前</b><span>プロジェクト内のコマンドを直接実行</span></div></div><div class="cw"><code>npm install -g</code> で入れたものは Node.js の版を切り替えると使えなくなる。プロジェクト内に入れて <code>npx</code> で使う</div></div>
+nodebrew uninstall v24.9.0  <span class="cm"># 古い版を消す</span></div><div class="cd">消さずに残しておけば、<code>nodebrew use v24.9.0</code> のように版を指定して前の版に戻せる</div><div class="cw"><code>use</code> は全ターミナル共通。開いている他のウインドウの node も切り替わる</div></div>
+<div class="card cA"><div class="ct"><i class="ic">📦</i>npm の基本</div><div class="kv"><div class="m"><b>npm init -y</b><span><code>package.json</code> を作る(最初に1回)</span></div><div class="m"><b>npm install express</b><span>ライブラリを入れる(<code>npm i</code> と略せる)</span></div><div><b>npm install -D nodemon</b><span>開発中だけ使うものを入れる</span></div><div class="m"><b>npm install</b><span><code>package.json</code> にある全部を入れる(人から受け取ったとき)</span></div><div><b>npm outdated / update</b><span>新しい版の確認 / <code>^</code> の範囲で更新</span></div><div class="m"><b>npm run 名前</b><span><code>scripts</code> の名前のコマンドを実行</span></div><div><b>npm start</b><span><code>scripts.start</code> を実行(<code>run</code> 不要)</span></div><div><b>npx 名前</b><span>プロジェクト内のコマンドを直接実行</span></div></div><div class="cw"><code>npm install -g</code> で入れたものは Node.js の版を切り替えると使えなくなる。プロジェクト内に入れて <code>npx</code> で使う</div></div>
 <div class="card cA"><div class="ct"><i class="ic">📄</i>package.json</div><div class="cc">{
   "name": "myapp",
   "version": "1.0.0",
@@ -197,7 +197,7 @@ node app.js
 kill 12345      <span class="cm"># ② 自分のなら止める</span>
 lsof -i :3000   <span class="cm"># 空なら解放された</span></div><div class="kv"><div class="m"><b>lsof -i :3000</b><span><strong>list open files</strong> そのポートを使うプロセス</span></div><div class="p"><b>lsof -P -i :3000</b><span>NAME をポート番号で表示(<code>*:3000</code>)</span></div></div><div class="cd">2列目が PID。NAME の <code>hbci</code> は 3000番に登録された名前(番号の代わりに表示される)。止めずに <code>PORT=3001 node app.js</code> と別の番号で起動してもよい</div><div class="cw">他人や別の作業のサーバを止めないよう、<code>kill</code> の前に ① で必ず確認する</div></div>
 </div>
-<div class="foot"><span>このページ＝最初に環境を整えるとき。Homebrew・nodebrew・npm と UNIX コマンド</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>1 / 4</span></div>
+<div class="foot"><span>このページ＝最初に環境を整えるとき。Homebrew・nodebrew・npm と UNIX コマンド</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>1 / 5</span></div>
 </div>
 <div class="page">
 <div class="head slim"><div class="ttl"><b>Node.js Webアプリ開発チートシート</b><span>macOS / Node.js v26 / Express 5.3</span></div><div class="legend"><span class="lg lgA"><i></i>A 環境構築</span><span class="lg lgB"><i></i>B UNIX コマンド</span><span class="lg lgC"><i></i>C JS の値と型</span><span class="lg lgD"><i></i>D 関数・配列</span><span class="lg lgE"><i></i>E 非同期処理</span><span class="lg lgF"><i></i>F Node.js の作法</span><span class="lg lgG"><i></i>G Express</span><span class="lg lgH"><i></i>H トラブル対処</span><span class="lg mk"><b>★</b>まず覚える定番</span><span class="lg ad"><b>Aa</b>グレー文字=上級者向け</span><span class="lg wn"><b>⚠</b>間違えやすい点</span></div></div>
@@ -217,6 +217,12 @@ typeof count      <span class="cm">// 'number'</span></div><table class="tb"><th
 <div class="card cC"><div class="ct"><i class="ic">🔤</i>文字列</div><div class="cc">const name = 'Node';
 `Hello, ${name}!`  <span class="cm">// 'Hello, Node!'</span>
 'a' + 'b'          <span class="cm">// 'ab'(連結)</span></div><div class="kv"><div><b>s.length</b><span>文字数</span></div><div><b>s.toUpperCase()</b><span>大文字に(<code>toLowerCase</code> で小文字)</span></div><div><b>s.includes("od")</b><span>含むか → <code>true</code></span></div><div><b>s.slice(1, 3)</b><span>1〜2文字目 → <code>"od"</code></span></div><div><b>s.split(",")</b><span>区切って配列に</span></div><div><b>s.trim()</b><span>前後の空白を除く</span></div><div><b>s.replaceAll("a", "b")</b><span>すべて置換</span></div><div><b>String(42)</b><span>数値 → 文字列</span></div></div><div class="cd"><code>'…'</code> と <code>"…"</code> は同じ意味。変数を埋め込むときはバッククォートで囲む(JIS キーボードでは Shift+@)</div></div>
+<div class="card cC"><div class="ct"><i class="ic">📅</i>日付と時刻(Date)</div><div class="cc">const d = new Date();   <span class="cm">// 今の日時</span>
+d.toLocaleString('ja-JP');
+<span class="cm">// '2026/12/23 16:30:00'</span>
+d.toISOString();
+<span class="cm">// '2026-12-23T07:30:00.000Z'</span>
+Date.now();             <span class="cm">// 1970年からのミリ秒</span></div><div class="kv"><div class="m"><b>new Date()</b><span>今の日時</span></div><div class="m"><b>toLocaleString('ja-JP')</b><span>日本の表記の文字列に</span></div><div><b>toISOString()</b><span>記録・並べ替え向き(UTC)</span></div><div><b>getFullYear() / getDate()</b><span>年 / 日</span></div><div><b>Date.now()</b><span>経過時間の計測に(ミリ秒)</span></div></div><div class="cw"><code>getMonth()</code> は <strong>0〜11</strong>(1月が <code>0</code>)。<code>+1</code> を忘れない</div></div>
 <div class="card cC"><div class="ct"><i class="ic">⚖️</i>比較と真偽値</div><div class="kv"><div class="m"><b>=== / !==</b><span>型も含めて比較。こちらを使う</span></div><div><b>== / !=</b><span>型を変換して比較。<code>0 == ""</code> が <code>true</code> になるので使わない</span></div><div><b>&amp;&amp; || !</b><span>かつ / または / 否定(C と同じ)</span></div><div><b>falsy</b><span><code>false</code> <code>0</code> <code>""</code> <code>null</code> <code>undefined</code> <code>NaN</code> は偽</span></div><div><b>truthy</b><span>それ以外はすべて真(<code>"0"</code> <code>[]</code> <code>{}</code> も真)</span></div><div><b>a ?? 3</b><span><code>a</code> が <code>null</code> か <code>undefined</code> なら <code>3</code></span></div><div><b>a || 3</b><span><code>a</code> が偽なら <code>3</code>(<code>0</code> や <code>""</code> も置き換わる)</span></div><div><b>user?.name</b><span><code>user</code> が <code>undefined</code> でもエラーにせず <code>undefined</code></span></div></div></div>
 <div class="card cC"><div class="ct"><i class="ic">🔁</i>条件分岐とループ</div><div class="cc">if (score &gt;= 80) {
   console.log('A');
@@ -288,6 +294,29 @@ function show({ name, age }) { … }
 <span class="cm">// コピーして一部を上書き</span>
 const copy = { ...user, age: 21 };
 const all = [...a1, ...a2]; <span class="cm">// 連結</span></div><div class="kv"><div class="m"><b>const { id } = req.params;</b><span>Express でよく使う形</span></div><div class="m"><b>const { name } = req.body;</b><span>フォームの値を取り出す</span></div></div></div>
+</div>
+<div class="foot"><span>このページ＝JavaScript を書くとき。C言語との違いに注意</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>2 / 5</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>Node.js Webアプリ開発チートシート</b><span>macOS / Node.js v26 / Express 5.3</span></div><div class="legend"><span class="lg lgA"><i></i>A 環境構築</span><span class="lg lgB"><i></i>B UNIX コマンド</span><span class="lg lgC"><i></i>C JS の値と型</span><span class="lg lgD"><i></i>D 関数・配列</span><span class="lg lgE"><i></i>E 非同期処理</span><span class="lg lgF"><i></i>F Node.js の作法</span><span class="lg lgG"><i></i>G Express</span><span class="lg lgH"><i></i>H トラブル対処</span><span class="lg mk"><b>★</b>まず覚える定番</span><span class="lg ad"><b>Aa</b>グレー文字=上級者向け</span><span class="lg wn"><b>⚠</b>間違えやすい点</span></div></div>
+<div class="grid">
+<div class="sec sD"><b>D</b>関数・配列・オブジェクト(続き)</div>
+<div class="card cD"><div class="ct"><i class="ic">📎</i>参照とコピー(C との最大の違い)</div><div class="cc">const a = [1, 2];
+const b = a;       <span class="cm">// 同じ配列を指すだけ</span>
+b.push(3);
+a;                 <span class="cm">// [1, 2, 3] ← a も変わる</span>
+
+const c = [...a];  <span class="cm">// コピーを作る</span>
+const o2 = { ...o, age: 21 };</div><div class="kv"><div><b>数値・文字列</b><span>値がコピーされる(C と同じ)</span></div><div class="m"><b>配列・オブジェクト</b><span><strong>参照</strong>が渡る。代入してもコピーではない</span></div><div class="m"><b>[...a] / { ...o }</b><span>1段だけのコピー(浅いコピー)</span></div><div class="p"><b>structuredClone(o)</b><span>入れ子ごとコピーする</span></div></div><div class="cw">関数に渡した配列を中で <code>push</code> <code>sort</code> すると、呼び出し元の配列も変わる</div></div>
+<div class="card cD"><div class="ct"><i class="ic">🏗️</i>クラス(class)</div><div class="cc">class Student {
+  constructor(name, score) {
+    this.name = name;
+    this.score = score;
+  }
+  pass() { return this.score &gt;= 60; }
+}
+const s = new Student('Ken', 85);
+s.pass();          <span class="cm">// true</span></div><div class="kv"><div class="m"><b>constructor</b><span><code>new</code> のときに呼ばれる</span></div><div class="m"><b>this</b><span>その個体(インスタンス)自身</span></div><div><b>extends / super</b><span>継承 / 親の呼び出し</span></div><div class="p"><b>#count</b><span>外から触れない項目(private)</span></div></div><div class="cd">中身は「オブジェクト + メソッド」。小さなデータなら <code>{ }</code> のままでよい</div><div class="cw">メソッドをそのままコールバックに渡すと <code>this</code> が外れる。<code>() =&gt; s.pass()</code> と包む</div></div>
 <div class="card cD"><div class="ct"><i class="ic">🛡️</i>例外処理(try / catch)</div><div class="cc">try {
   const data = JSON.parse(text);
   console.log(data);
@@ -298,14 +327,6 @@ const all = [...a1, ...a2]; <span class="cm">// 連結</span></div><div class="k
 }
 <span class="cm">// 自分で例外を投げる</span>
 throw new Error('不正な値です');</div><div class="cd">例外を捕まえないとプログラムはその場で終了する(サーバなら停止)</div></div>
-<div class="sec sH"><b>H</b>トラブル対処</div>
-<div class="card cH"><div class="ct"><i class="ic">🔎</i>デバッグのコツ</div><div class="kv"><div class="m"><b>エラーの1行目</b><span>まず <code>Error:</code> の行と、その下の <code>at … app.js:12:5</code>(12行目)を見る</span></div><div class="m"><b>console.log</b><span>途中の値を表示して、どこまで想定どおりか確かめる</span></div><div><b>JSON.stringify(x, null, 2)</b><span>オブジェクトの中身を見やすく表示</span></div><div><b>ターミナル</b><span>サーバ(Node)側のエラーが出る場所</span></div><div><b>⌥⌘I</b><span>ブラウザ側。Console = JS のエラー、Network = 通信とステータス</span></div><div><b>curl -i URL</b><span>ブラウザを使わずに応答を確かめる(<code>-X POST -d 'name=Taro'</code> で POST)</span></div></div><div class="cd">エラー文はそのままコピーして検索する。自分のパスやファイル名の部分は除く</div><div class="cw">zsh では <code>curl localhost:3000/search?q=node</code> が <code>no matches found</code> になる。<code>?</code> を含む URL は <code>'…'</code> で囲む</div></div>
-</div>
-<div class="foot"><span>このページ＝JavaScript を書くとき。C言語との違いに注意</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>2 / 4</span></div>
-</div>
-<div class="page">
-<div class="head slim"><div class="ttl"><b>Node.js Webアプリ開発チートシート</b><span>macOS / Node.js v26 / Express 5.3</span></div><div class="legend"><span class="lg lgA"><i></i>A 環境構築</span><span class="lg lgB"><i></i>B UNIX コマンド</span><span class="lg lgC"><i></i>C JS の値と型</span><span class="lg lgD"><i></i>D 関数・配列</span><span class="lg lgE"><i></i>E 非同期処理</span><span class="lg lgF"><i></i>F Node.js の作法</span><span class="lg lgG"><i></i>G Express</span><span class="lg lgH"><i></i>H トラブル対処</span><span class="lg mk"><b>★</b>まず覚える定番</span><span class="lg ad"><b>Aa</b>グレー文字=上級者向け</span><span class="lg wn"><b>⚠</b>間違えやすい点</span></div></div>
-<div class="grid">
 <div class="sec sE"><b>E</b>非同期処理</div>
 <div class="card cE"><div class="ct"><i class="ic">⏳</i>同期と非同期(待たずに次へ進む)</div><div class="cc">console.log('1: 注文');
 setTimeout(() =&gt; {
@@ -325,7 +346,7 @@ function cb(err, data) {
   }
   console.log(data);
 }
-console.log('こちらが先に表示される');</div><div class="cd"><code>cb</code> のように「終わったら呼んでもらう関数」をコールバックと呼ぶ。普通はアロー関数で直接書く。第1引数がエラー、第2引数が結果(Node の約束)。入れ子が深くなりやすい(コールバック地獄)ので、新しく書くなら Promise / async を使う</div></div>
+console.log('こちらが先に表示される');</div><div class="cd"><code>cb</code> のように「終わったら呼んでもらう関数」をコールバックと呼ぶ。<strong>第1引数がエラー、第2引数が結果</strong>、というのが Node の約束</div><div class="cd">普通は <code>cb</code> に名前を付けず、アロー関数で直接書く。入れ子が深くなりやすい(コールバック地獄)ので、新しく書くなら Promise / async を使う</div></div>
 <div class="card cE"><div class="ct"><i class="ic">🤝</i>Promise</div><div class="cc">const fs = require('fs/promises');
 fs.readFile('a.txt', 'utf8')
   .then(data =&gt; console.log(data))
@@ -381,6 +402,25 @@ fs.appendFileSync(file, '追記\n');
 const text =
   fs.readFileSync(file, 'utf8');
 fs.existsSync(file) <span class="cm">// 有無 true/false</span></div><div class="kv"><div><b>…Sync</b><span>終わるまで待つ版。起動時の読み込み向き</span></div><div class="m"><b>fs/promises</b><span><code>await fs.readFile(…)</code> の版。サーバの処理中はこちら</span></div><div><b>__dirname</b><span>このファイルがあるフォルダ</span></div></div><div class="cw"><code>"data.txt"</code> とだけ書くと「node を実行した場所」が基準になる。<code>path.join(__dirname, …)</code> で書く</div></div>
+</div>
+<div class="foot"><span>このページ＝非同期処理と Node.js の作法。import / require で詰まったら</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>3 / 5</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>Node.js Webアプリ開発チートシート</b><span>macOS / Node.js v26 / Express 5.3</span></div><div class="legend"><span class="lg lgA"><i></i>A 環境構築</span><span class="lg lgB"><i></i>B UNIX コマンド</span><span class="lg lgC"><i></i>C JS の値と型</span><span class="lg lgD"><i></i>D 関数・配列</span><span class="lg lgE"><i></i>E 非同期処理</span><span class="lg lgF"><i></i>F Node.js の作法</span><span class="lg lgG"><i></i>G Express</span><span class="lg lgH"><i></i>H トラブル対処</span><span class="lg mk"><b>★</b>まず覚える定番</span><span class="lg ad"><b>Aa</b>グレー文字=上級者向け</span><span class="lg wn"><b>⚠</b>間違えやすい点</span></div></div>
+<div class="grid">
+<div class="sec sF"><b>F</b>Node.js の作法(続き)</div>
+<div class="card cF"><div class="ct"><i class="ic">🖥️</i>process(実行環境の情報)</div><div class="cc"><span class="cm">// node app.js 3 5</span>
+const args = process.argv.slice(2);
+console.log(args);    <span class="cm">// ['3', '5']</span>
+const n = Number(args[0]);   <span class="cm">// 3</span></div><div class="kv"><div class="m"><b>process.argv</b><span><code>[node, ファイル, …引数]</code> の配列</span></div><div class="m"><b>slice(2)</b><span>自分で渡した引数だけ取り出す</span></div><div><b>Number(…)</b><span>引数は文字列。計算の前に変換する</span></div><div class="m"><b>process.env.PORT</b><span>環境変数(<code>PORT=4000 node app.js</code>)</span></div><div class="p"><b>process.exit(1)</b><span>終了コードを指定して終わる</span></div></div><div class="cd">C の <code>main(int argc, char *argv[])</code> にあたる。並びが違うので <code>slice(2)</code> が要る</div></div>
+<div class="card cF"><div class="ct"><i class="ic">🗄️</i>データを保存する</div><div class="cc">const fs = require('fs');
+const FILE = 'data.json';
+<span class="cm">// 保存する</span>
+fs.writeFileSync(FILE,
+  JSON.stringify(items, null, 2));
+<span class="cm">// 読み込む</span>
+const t = fs.readFileSync(FILE, 'utf8');
+const saved = JSON.parse(t);</div><div class="kv"><div class="m"><b>変数だけ</b><span>サーバを止めると消える</span></div><div class="m"><b>JSON ファイル</b><span>件数が少ないうちはこれで十分</span></div><div><b>SQLite</b><span>検索・並べ替えが要るなら。<code>node:sqlite</code> が Node 22 以降は組み込み</span></div><div class="p"><b>DB サーバ</b><span>MySQL・PostgreSQL は別に立てる</span></div></div><div class="cw">サーバの処理中に <code>…Sync</code> を使うと、その間すべての通信が止まる。<code>fs/promises</code> の <code>await</code> 版にする</div></div>
 <div class="card cF"><div class="ct"><i class="ic">🌐</i>HTTP の基礎(リクエストとレスポンス)</div><div class="kv"><div><b>http://</b><span><strong>スキーム</strong> 通信の方式</span></div><div><b>localhost</b><span><strong>ホスト</strong> 自分の Mac(<code>127.0.0.1</code>)</span></div><div><b>:3000</b><span><strong>ポート</strong> どのサーバ宛てか</span></div><div><b>/users/42</b><span><strong>パス</strong> → <code>req.params</code></span></div><div><b>?q=node&amp;p=2</b><span><strong>クエリ</strong> → <code>req.query</code></span></div></div><div class="cc">▶ リクエスト(ブラウザ → サーバ)
 POST /login HTTP/1.1  ← メソッド パス
 Host: localhost:3000  ← ヘッダ
@@ -391,10 +431,9 @@ name=Taro             ← ボディ
 HTTP/1.1 302 Found    ← ステータス
 Location: /hello?name=Taro  ← ヘッダ</div><div class="cd">上は <code>curl -v</code> で実際に見られる。ブラウザでは ⌥⌘I → Network</div></div>
 <div class="card cF"><div class="ct"><i class="ic">🚦</i>メソッドとステータスコード</div><div class="kv"><div class="m"><b>GET</b><span>取得。URL を開く・リンク・フォームの既定</span></div><div class="m"><b>POST</b><span>送信。<code>method="post"</code> のフォーム・登録</span></div><div class="p"><b>PUT / PATCH / DELETE</b><span>更新 / 一部更新 / 削除</span></div></div><table class="tb"><thead><tr><th>コード</th><th>意味</th></tr></thead><tbody><tr><td class="f"><code>200 OK</code></td><td>成功</td></tr><tr><td class="f"><code>301 Moved Permanently</code></td><td>恒久的に移動した</td></tr><tr><td class="f"><code>302 Found</code></td><td>一時的に移動(<code>res.redirect</code> の既定)</td></tr><tr><td class="f"><code>400 Bad Request</code></td><td>送られた値が不正</td></tr><tr><td class="f"><code>401 Unauthorized</code></td><td>ログインが必要(未認証)</td></tr><tr><td class="f"><code>403 Forbidden</code></td><td>ログイン済みだが権限が無い</td></tr><tr><td class="f"><code>404 Not Found</code></td><td>そのパスが無い</td></tr><tr><td class="f"><code>500 Internal Server Error</code></td><td>サーバ側の例外・バグ</td></tr></tbody></table><div class="cd"><strong>2xx</strong> 成功 ／ <strong>3xx</strong> 移動 ／ <strong>4xx</strong> 送る側の誤り ／ <strong>5xx</strong> サーバ側の誤り</div></div>
-<div class="card cF"><div class="ct"><i class="ic">🛰️</i>fetch(API を呼ぶ)</div><div class="cc">const url = 'http://localhost:3000' +
-            '/api/items';
+<div class="card cF"><div class="ct"><i class="ic">🛰️</i>fetch(API を呼ぶ)</div><div class="cc">const api = 'http://localhost:3000';
 <span class="cm">// GET: JSON を受け取る</span>
-const res = await fetch(url);
+const res = await fetch(api + '/items');
 if (!res.ok) throw new Error('失敗');
 const items = await res.json();
 <span class="cm">// POST: JSON を送る</span>
@@ -402,17 +441,11 @@ const headers = {
   'Content-Type': 'application/json',
 };
 const data = { name: 'pen' };
-await fetch(url, {
+await fetch(api + '/items', {
   method: 'POST',
   headers,
   body: JSON.stringify(data),
 });</div><div class="cd">Node 18 以降は組み込み(インストール不要)。ブラウザでも同じ書き方</div><div class="cw">404 や 500 でも例外にならない。<code>res.ok</code>(200番台なら <code>true</code>)を確認する</div></div>
-</div>
-<div class="foot"><span>このページ＝非同期処理と Node.js の作法。import / require で詰まったら</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>3 / 4</span></div>
-</div>
-<div class="page">
-<div class="head slim"><div class="ttl"><b>Node.js Webアプリ開発チートシート</b><span>macOS / Node.js v26 / Express 5.3</span></div><div class="legend"><span class="lg lgA"><i></i>A 環境構築</span><span class="lg lgB"><i></i>B UNIX コマンド</span><span class="lg lgC"><i></i>C JS の値と型</span><span class="lg lgD"><i></i>D 関数・配列</span><span class="lg lgE"><i></i>E 非同期処理</span><span class="lg lgF"><i></i>F Node.js の作法</span><span class="lg lgG"><i></i>G Express</span><span class="lg lgH"><i></i>H トラブル対処</span><span class="lg mk"><b>★</b>まず覚える定番</span><span class="lg ad"><b>Aa</b>グレー文字=上級者向け</span><span class="lg wn"><b>⚠</b>間違えやすい点</span></div></div>
-<div class="grid">
 <div class="sec sG"><b>G</b>Express(Web アプリ)</div>
 <div class="card cG"><div class="ct"><i class="ic">🚀</i>最小の Express アプリ(起動の定型)</div><div class="cc"><span class="cm">// app.js</span>
 const express = require('express');
@@ -428,7 +461,7 @@ app.listen(PORT, (err) =&gt; {
   if (err) throw err; <span class="cm">// 失敗を表示</span>
   console.log(
     `http://localhost:${PORT}`);
-});</div><div class="cd"><code>npm install express</code> で 5.3.0 が入る(2026年10月時点)。<code>node app.js</code> で起動。ES Modules なら1行目を <code>import express from 'express';</code></div><div class="cw">Express 5 は起動の失敗を <code>err</code> で渡す。受け取らないと、ポート使用中でも黙って終了する</div></div>
+});</div><div class="cd"><code>npm install express</code> で 5.3.0 が入る(2026年10月時点)。<code>node app.js</code> で起動。ES Modules なら1行目を <code>import express from 'express';</code></div><div class="cw">Express 5 は起動の失敗を <code>err</code> で渡す。<code>err</code> を受け取らないコールバックを書くと、ポートが空いていなくても「起動しました」と表示して黙って終わる</div></div>
 <div class="card cG"><div class="ct"><i class="ic">🧭</i>ルーティング</div><div class="cc"><span class="cm">// /users/42 → id は '42'(文字列)</span>
 app.get('/users/:id', (req, res) =&gt; {
   const { id } = req.params;
@@ -438,6 +471,16 @@ app.get('/users/:id', (req, res) =&gt; {
 app.get('/search', (req, res) =&gt; {
   res.send(`検索語: ${req.query.q}`);
 });</div><div class="kv"><div class="m"><b>/users/:id</b><span>パスパラメータ → <code>req.params.id</code></span></div><div class="m"><b>?q=node</b><span>クエリ → <code>req.query.q</code>(無ければ <code>undefined</code>)</span></div><div class="p"><b>/files/*path</b><span>残り全部 → <code>req.params.path</code> は配列</span></div></div><div class="cd">上から順に照合し、最初に合ったものが処理する。<code>app.post</code> / <code>app.put</code> / <code>app.delete</code> も同じ形</div><div class="cw">Express 5 では <code>app.get("*", …)</code> はエラー(<code>Missing parameter name at index 1: *</code>)。404 は最後の <code>app.use</code> で書く</div></div>
+<div class="card cG"><div class="ct"><i class="ic">🚏</i>ルートを分ける(Router)</div><div class="cc"><span class="cm">// routes/users.js</span>
+const express = require('express');
+const router = express.Router();
+
+router.get('/', list);     <span class="cm">// /users</span>
+router.get('/:id', show);  <span class="cm">// /users/42</span>
+module.exports = router;</div><div class="cc"><span class="cm">// app.js</span>
+const users =
+  require('./routes/users');
+app.use('/users', users);</div><div class="kv"><div class="m"><b>express.Router()</b><span>小さな app。ルートをまとめる</span></div><div class="m"><b>app.use('/users', r)</b><span>その中では <code>/users</code> を省いて書く</span></div><div><b>routes/</b><span><code>views/</code> <code>public/</code> と同じ階層に置く</span></div></div><div class="cd"><code>app.js</code> が長くなったら分ける。ミドルウェアも <code>router.use(…)</code> でその中だけに掛けられる</div></div>
 <div class="card cG"><div class="ct"><i class="ic">📨</i>req と res</div><div class="kv"><div class="m"><b>req.params</b><span>パスの <code>:id</code> などの値</span></div><div class="m"><b>req.query</b><span><code>?</code> 以降の値</span></div><div class="m"><b>req.body</b><span>POST の本文(フォーム・JSON)</span></div></div><div class="kv"><div class="m"><b>res.send("文字列")</b><span>文字列・HTML を返す</span></div><div class="m"><b>res.json(obj)</b><span>JSON を返す</span></div><div class="m"><b>res.status(404).send(…)</b><span>ステータスを指定して返す</span></div><div><b>res.redirect("/")</b><span>別のページへ移動(302)</span></div></div><div class="cw">返信は1回だけ。2回送ると <code>Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client</code>。途中で返すときは <code>return res.send(…)</code></div></div>
 <div class="card cG"><div class="ct"><i class="ic">🔗</i>ミドルウェアと実行順序</div><div class="cc"><span class="cm">// すべてのリクエストで実行される</span>
 app.use((req, res, next) =&gt; {
@@ -450,6 +493,13 @@ app.use((req, res, next) =&gt; {
  ↓ ④ get / post  返信して終わり
  ↓ ⑤ app.use     404(どれにも不一致)
  ↓ ⑥ app.use     エラー処理(引数4つ)</div><div class="cw"><code>next()</code> も返信もしないと、ブラウザは読み込み中のまま待ち続ける</div><div class="cw">書いた順に実行される。<code>public/index.html</code> があると <code>/</code> は ② が先に返し、<code>app.get("/")</code> は呼ばれない</div></div>
+</div>
+<div class="foot"><span>このページ＝ファイルと HTTP、Express を組み立てるとき</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>4 / 5</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>Node.js Webアプリ開発チートシート</b><span>macOS / Node.js v26 / Express 5.3</span></div><div class="legend"><span class="lg lgA"><i></i>A 環境構築</span><span class="lg lgB"><i></i>B UNIX コマンド</span><span class="lg lgC"><i></i>C JS の値と型</span><span class="lg lgD"><i></i>D 関数・配列</span><span class="lg lgE"><i></i>E 非同期処理</span><span class="lg lgF"><i></i>F Node.js の作法</span><span class="lg lgG"><i></i>G Express</span><span class="lg lgH"><i></i>H トラブル対処</span><span class="lg mk"><b>★</b>まず覚える定番</span><span class="lg ad"><b>Aa</b>グレー文字=上級者向け</span><span class="lg wn"><b>⚠</b>間違えやすい点</span></div></div>
+<div class="grid">
+<div class="sec sG"><b>G</b>Express(Web アプリ)(続き)</div>
 <div class="card cG"><div class="ct"><i class="ic">🗂️</i>フォルダ構成と静的ファイル</div><div class="cc">myapp/
 ├─ app.js
 ├─ package.json
@@ -478,6 +528,19 @@ app.post('/login', (req, res) =&gt; {
   res.redirect('/hello?name=' +
     encodeURIComponent(name));
 });</div><div class="cd">どちらも Express に組み込み(<code>body-parser</code> は不要)</div><div class="cw">書き忘れると <code>req.body</code> が <code>undefined</code> になり <code>TypeError: Cannot read properties of undefined (reading 'name')</code></div></div>
+<div class="card cG"><div class="ct"><i class="ic">🔑</i>ログイン状態を保つ(セッション)</div><div class="cc">npm install express-session</div><div class="cc">const session =
+  require('express-session');
+app.use(session({
+  secret: process.env.SECRET,
+  resave: false,
+  saveUninitialized: false,
+}));
+<span class="cm">// ログインできたら</span>
+req.session.user = name;
+<span class="cm">// 各ページで確かめる</span>
+if (!req.session.user) {
+  return res.redirect('/login');
+}</div><div class="kv"><div><b>Cookie</b><span>ブラウザに預ける小さな印。毎回送られる</span></div><div class="m"><b>セッション</b><span>印に対応する中身をサーバ側に持つ</span></div><div class="m"><b>req.session</b><span>書けば保存され、次の通信でも読める</span></div><div><b>req.session.destroy()</b><span>ログアウト</span></div></div><div class="cw">既定の保存先はメモリ。サーバを再起動するとログイン状態は消える(授業では十分)</div><div class="cd"><code>secret</code> は <code>.env</code> に書く。パスワードはそのまま保存せず、ハッシュ化(<code>bcrypt</code>)したものを比べる</div></div>
 <div class="card cG"><div class="ct"><i class="ic">🎨</i>テンプレート(EJS)</div><div class="cc">app.set('view engine', 'ejs');
 app.get('/hello', (req, res) =&gt; {
   res.render('hello', { <span class="cm">// hello.ejs</span>
@@ -511,14 +574,23 @@ PORT=4000 node app.js</div><div class="kv"><div class="m"><b>process.env.PORT</b
 <span class="cm">#   "dev": "nodemon app.js"</span>
 npm run dev        <span class="cm"># 保存のたびに再起動</span></div><div class="kv"><div><b>rs + Enter</b><span>手動で再起動</span></div><div><b>npx nodemon app.js</b><span><code>scripts</code> を書かずに直接</span></div><div class="p"><b>node --watch app.js</b><span>Node 組み込みの同じ機能</span></div></div><div class="cd"><code>.env</code> を使うときは <code>nodemon --env-file=.env app.js</code></div><div class="cw"><code>nodemon</code> とだけ打つと <code>zsh: command not found: nodemon</code>。<code>npm run dev</code> か <code>npx nodemon</code> で</div></div>
 <div class="sec sH"><b>H</b>トラブル対処</div>
+<div class="card cH"><div class="ct"><i class="ic">🔎</i>デバッグのコツ</div><div class="kv"><div class="m"><b>エラーの1行目</b><span>まず <code>Error:</code> の行と、その下の <code>at … app.js:12:5</code>(12行目)を見る</span></div><div class="m"><b>console.log</b><span>途中の値を表示して、どこまで想定どおりか確かめる</span></div><div><b>JSON.stringify(x, null, 2)</b><span>オブジェクトの中身を見やすく表示</span></div><div><b>ターミナル</b><span>サーバ(Node)側のエラーが出る場所</span></div><div><b>⌥⌘I</b><span>ブラウザ側。Console = JS のエラー、Network = 通信とステータス</span></div><div><b>curl -i URL</b><span>ブラウザを使わずに応答を確かめる(<code>-X POST -d 'name=Taro'</code> で POST)</span></div></div><div class="cd">エラー文はそのままコピーして検索する。自分のパスやファイル名の部分は除く</div><div class="cw">zsh では <code>curl localhost:3000/search?q=node</code> が <code>no matches found</code> になる。<code>?</code> を含む URL は <code>'…'</code> で囲む</div></div>
 <div class="card cH"><div class="ct"><i class="ic">🚨</i>起動時のエラー</div><div class="er"><div><code>Error: listen EADDRINUSE: address already in use :::3000</code><span>そのポートは使用中。前に起動したサーバが残っている → B の <code>lsof</code> で探して止める</span></div><div><code>Error: Cannot find module 'expres'
   code: 'MODULE_NOT_FOUND'</code><span>名前の誤り、<code>npm install</code> していない、別のフォルダで実行している</span></div><div><code>Error: Cannot find module '/Users/…/apps.js'</code><span>実行するファイル名・場所の誤り(<code>ls</code> と <code>pwd</code> で確認)</span></div><div><code>SyntaxError: Unexpected end of input</code><span><code>}</code> や <code>)</code> の閉じ忘れ</span></div><div><code>SyntaxError: Invalid or unexpected token</code><span>クォートの閉じ忘れ、全角の記号・空白</span></div></div><div class="cd">import と require の取り違えは F の「混ぜたときのエラー」</div></div>
 <div class="card cH"><div class="ct"><i class="ic">🐛</i>動かしている最中のエラー</div><div class="er"><div><code>TypeError: Cannot read properties of undefined (reading 'name')</code><span><code>undefined</code> の <code>.name</code> を読んだ。<code>express.urlencoded</code> の書き忘れ、無いキー、<code>await</code> の付け忘れ</span></div><div><code>TypeError: add is not a function</code><span>名前の誤り、<code>require</code> で受け取るものの取り違え</span></div><div><code>ReferenceError: x is not defined</code><span>宣言していない・綴りの誤り・<code>{ }</code> の外から使った</span></div><div><code>Cannot GET /xxx(ブラウザの表示)</code><span>ルートが無い。パスの綴り、GET と POST の違いを確認</span></div></div></div>
 <div class="card cH"><div class="ct"><i class="ic">📦</i>npm のエラー</div><div class="cd">今の npm(v11)は行頭が <code>npm error</code>(古い記事では <code>npm ERR!</code>)</div><div class="er"><div><code>npm error code ENOENT
 npm error enoent Could not read package.json</code><span><code>package.json</code> が無い場所で実行した → <code>cd</code> で移動、または <code>npm init -y</code></span></div><div><code>npm error Missing script: "dev"</code><span><code>package.json</code> の <code>scripts</code> に <code>dev</code> が無い</span></div><div><code>npm error code E404
 npm error 404 Not Found - GET https://registry.npmjs.org/…</code><span>パッケージ名の誤り</span></div></div></div>
+<div class="card cH"><div class="ct"><i class="ic">🧪</i>テストと提出前の確認</div><div class="cc"><span class="cm">// math.test.js</span>
+const test = require('node:test');
+const assert = require('node:assert');
+test('add', () =&gt; {
+  assert.strictEqual(add(2, 3), 5);
+});</div><div class="cc">node --test   <span class="cm"># *.test.js を実行</span>
+npm ci        <span class="cm"># lock のとおりに入れ直す</span>
+npm audit     <span class="cm"># 既知の脆弱性を調べる</span></div><div class="kv"><div class="m"><b>node --test</b><span>Node 組み込み。入れるものは無い</span></div><div><b>assert.strictEqual</b><span><code>===</code> で比べる(C の <code>assert</code> と同じ考え方)</span></div><div><b>npm ci</b><span><code>package-lock.json</code> のとおりに入れ直す</span></div><div class="p"><b>npm audit fix</b><span>直せるものだけ更新する</span></div></div><div class="cd">提出の前に、別のフォルダへ複製して <code>npm ci</code> → <code>node --test</code> → <code>node app.js</code> が通るか確かめる</div></div>
 </div>
-<div class="foot"><span>このページ＝Express で作るとき・エラーが出たとき</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>4 / 4</span></div>
+<div class="foot"><span>このページ＝ログイン・画面を作るとき・エラーが出たとき</span><span>起動: node app.js ／ 停止: Ctrl+C ／ 確認: http://localhost:3000</span><span>5 / 5</span></div>
 </div>
 </body>
 </html>
