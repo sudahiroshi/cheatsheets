@@ -412,7 +412,7 @@ fs.existsSync(file) <span class="cm">// 有無 true/false</span></div><div class
 <div class="card cF"><div class="ct"><i class="ic">🖥️</i>process(実行環境の情報)</div><div class="cc"><span class="cm">// node app.js 3 5</span>
 const args = process.argv.slice(2);
 console.log(args);    <span class="cm">// ['3', '5']</span>
-const n = Number(args[0]);   <span class="cm">// 3</span></div><div class="kv"><div class="m"><b>process.argv</b><span><code>[node, ファイル, …引数]</code> の配列</span></div><div class="m"><b>slice(2)</b><span>自分で渡した引数だけ取り出す</span></div><div><b>Number(…)</b><span>引数は文字列。計算の前に変換する</span></div><div class="m"><b>process.env.PORT</b><span>環境変数(<code>PORT=4000 node app.js</code>)</span></div><div class="p"><b>process.exit(1)</b><span>終了コードを指定して終わる</span></div></div><div class="cd">C の <code>main(int argc, char *argv[])</code> にあたる。並びが違うので <code>slice(2)</code> が要る</div></div>
+const n = Number(args[0]);   <span class="cm">// 3</span></div><div class="kv"><div class="m"><b>process.argv</b><span><code>[node, ファイル, …引数]</code> の配列</span></div><div class="m"><b>slice(2)</b><span>自分で渡した引数だけ取り出す</span></div><div><b>Number(…)</b><span>引数は文字列。計算の前に変換する</span></div><div class="m"><b>process.env.PORT</b><span>環境変数(<code>PORT=4000 node app.js</code>)</span></div><div class="p"><b>process.exit(1)</b><span>終了コードを指定して終わる</span></div></div><div class="cd">C の <code>main(int argc, char *argv[])</code> にあたる。先頭に node 本体とファイルのパスが入るので <code>slice(2)</code> が要る</div></div>
 <div class="card cF"><div class="ct"><i class="ic">🗄️</i>データを保存する</div><div class="cc">const fs = require('fs');
 const FILE = 'data.json';
 <span class="cm">// 保存する</span>

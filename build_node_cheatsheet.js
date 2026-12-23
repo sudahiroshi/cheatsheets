@@ -634,7 +634,7 @@ const n = Number(args[0]);   // 3`),
      ['Number(…)', '引数は文字列。計算の前に変換する'],
      ['process.env.PORT', '環境変数(`PORT=4000 node app.js`)', 'm'],
      ['process.exit(1)', '終了コードを指定して終わる', 'p']),
-  CD('C の `main(int argc, char *argv[])` にあたる。並びが違うので `slice(2)` が要る')),
+  CD('C の `main(int argc, char *argv[])` にあたる。先頭に node 本体とファイルのパスが入るので `slice(2)` が要る')),
 
 C('F', 'データを保存する',
   CC(`
