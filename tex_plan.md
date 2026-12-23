@@ -30,10 +30,9 @@
 | A2 | latexmk 設定例 ~/.latexmkrc | `$latex='uplatex -synctex=1 -halt-on-error %O %S';`<br>`$bibtex='upbibtex %O %B';`<br>`$dvipdf='dvipdfmx %O -o %D %S';`<br>`$makeindex='upmendex %O -o %D %S';`<br>`$pdf_mode=3;` | uplatex 用の設定。`$pdf_mode=3` が「DVI→PDF を dvipdfmx で」の意味 |
 | A3 | よく使うオプション | `-halt-on-error` `-interaction=nonstopmode` `-synctex=1` | 最初のエラーで停止／対話せず最後まで／エディタとの相互ジャンプ |
 | A4 | コンパイル回数 | `latexmk main.tex` | 相互参照・目次は 2 回以上必要。latexmk が自動で回数を判断する |
-| A5 | ソースは UTF-8 保存 | （エディタの設定） | upLaTeX は UTF-8 が既定。`inputenc` は読み込まない |
-| A6 | 中間ファイル掃除 | `latexmk -c` / `latexmk -C` | `-c` は aux/log など中間物のみ、`-C` は生成 PDF も消す |
+| A5 | 中間ファイル掃除 | `latexmk -c` / `latexmk -C` | `-c` は aux/log など中間物のみ、`-C` は生成 PDF も消す |
 
-**計 6 項目**
+**計 5 項目**
 
 ---
 
@@ -59,18 +58,10 @@
 | B9 | 数式の拡張 [amsmath / amssymb] | `\usepackage{amsmath,amssymb}` | `align` `cases` などの数式環境と追加記号。数式を書くなら必須 |
 | B10 | 数式の太字 [bm] | `\usepackage{bm}` | 数式の太字斜体 `\bm{x}`（ベクトル表記） |
 | B11 | リンク・しおり [hyperref + pxjahyper] | `\usepackage{hyperref}`<br>`\usepackage{pxjahyper}` | PDF のリンク・しおり。`pxjahyper` が和文しおりの文字化けを防ぐ |
-| B12 | 表の横罫線 [booktabs] | `\usepackage{booktabs}` | `\toprule` `\midrule` `\bottomrule` の見やすい表罫線 |
-| B13 | 表の縦方向の結合 [multirow] | `\usepackage{multirow}` | `\multirow` で表のセルを縦方向に結合 |
-| B14 | 列指定の拡張 [array] | `\usepackage{array}` | 列指定の拡張（`>{\centering}p{30mm}` など） |
-| B15 | 幅を自動調整する表 [tabularx] | `\usepackage{tabularx}` | 幅を指定して `X` 列に残りを自動配分する表 |
-| B16 | 箇条書きの書式指定 [enumitem] | `\usepackage{enumitem}` | 箇条書きのラベル・余白を細かく制御 |
-| B17 | キャプション調整・図の並置 [caption + subcaption] | `\usepackage{caption,subcaption}` | キャプション書式の調整と、図を並べる `subfigure` 環境 |
-| B18 | ソースコードの掲載 [listings + jvlisting] | `\usepackage{listings}`<br>`\usepackage{jvlisting}` | ソースコード掲載。`jvlisting` は日本語を含むコード用（jlisting の後継） |
-| B19 | 数値と単位の組版 [siunitx] | `\usepackage{siunitx}` | 数値と単位の組版（`\qty{9.8}{\meter\per\second\squared}`） |
-| B20 | URL の折り返し [url] | `\usepackage{url}` | `\url{https://…}` を折り返し付きで組む |
-| B21 | 多ウェイト和文・特殊文字 [otf] | `\usepackage[deluxe]{otf}` | 多ウェイト和文（細字・太字・極太）と異体字・記号（`\UTF` `\CID` `\ajMaru`） |
+| B12 | URL の折り返し [url] | `\usepackage{url}` | `\url{https://…}` を折り返し付きで組む |
+| B13 | その他の定番パッケージ（一覧） | `booktabs` `multirow` `array` `tabularx` `enumitem`<br>`caption` `subcaption` `listings` `jvlisting` `siunitx` `otf` | `\usepackage` で読むだけの定番。使い方は E / F / G / H の各カードを参照 |
 
-**計 21 項目**
+**計 13 項目**
 
 ---
 
@@ -99,18 +90,17 @@
 |---|---|---|---|
 | D1 | 欧文書体（命令形） | `\textbf{}` `\textit{}` `\texttt{}` `\textsf{}`<br>`\textrm{}` `\textsc{}` `\emph{}` `\underline{}` | 太字／斜体／等幅／サンセリフ／ローマン／スモールキャップ／強調／下線 |
 | D2 | 和文書体 | `\textgt{ゴシック}` / `\textmc{明朝}` | upLaTeX の和文専用。jsarticle では `\textbf` でも和文がゴシックになる |
-| D3 | 宣言形 | `\bfseries` `\itshape` `\ttfamily`<br>`\gtfamily` `\mcfamily` | `{ }` のグループ内で以降すべてに効く。`\gtfamily` `\mcfamily` は和文 |
-| D4 | 文字サイズ | `\tiny` `\scriptsize` `\footnotesize` `\small`<br>`\normalsize` `\large` `\Large` `\LARGE` `\huge` `\Huge` | 宣言形。`{\small 小さい文字}` のように使う |
-| D5 | 改行・段落 | 空行 = 段落／`\\` / `\\[5mm]` / `\par` | `\\` は段落を変えずに改行。空行での段落分けが基本 |
-| D6 | 字下げ・余白 | `\noindent` `\parindent=0pt` `\parskip=1em`<br>`\vspace{1em}` `\vspace*{}` `\hspace{1em}` | `\vspace*` はページ先頭でも消えない縦空き |
-| D7 | 細かい空白量 | `\,` `\:` `\;` `\!` `\quad` `\qquad` `~` | 順に 1/6em・2/9em・5/18em・負・1em・2em・改行禁止スペース |
-| D8 | 詰め物（伸びる空白） | `\hfill` `\vfill` `\dotfill` `\hrulefill` | 行内・ページ内の残りを埋める。目次風の点線や罫線に |
-| D9 | 揃え・引用 | `\centering` / `center` `flushleft` `flushright` 環境<br>`quote` `quotation` | `\centering` は宣言形（環境より余計な空きが出ない）、引用は quote 系 |
-| D10 | エスケープが要る文字 | `\# \$ \% \& \_ \{ \}`<br>`\textbackslash` `\textasciitilde` `\textasciicircum` | `\` `~` `^` はバックスラッシュ単体では書けず専用命令を使う |
-| D11 | 引用符とダッシュ | `` `シングル' `` `` ``ダブル'' ``<br>`-`(ハイフン) `--`(範囲) `---`(ダッシュ) | 欧文の引用符は開きがバッククォート。`"` 直打ちは使わない |
-| D12 | 記号 | `\ldots` `\S` `\dag` `\ddag` `\copyright`<br>`\textdegree` `\textregistered` | 三点リーダ／節記号／ダガー／コピーライト／度／登録商標 |
+| D3 | 文字サイズ | `\tiny` `\scriptsize` `\footnotesize` `\small`<br>`\normalsize` `\large` `\Large` `\LARGE` `\huge` `\Huge` | 宣言形。`{\small 小さい文字}` のように使う |
+| D4 | 改行・段落 | 空行 = 段落／`\\` / `\\[5mm]` / `\par` | `\\` は段落を変えずに改行。空行での段落分けが基本 |
+| D5 | 字下げ・余白 | `\noindent` `\parindent=0pt` `\parskip=1em`<br>`\vspace{1em}` `\vspace*{}` `\hspace{1em}` | `\vspace*` はページ先頭でも消えない縦空き |
+| D6 | 細かい空白量 | `\,` `\:` `\;` `\!` `\quad` `\qquad` `~` | 順に 1/6em・2/9em・5/18em・負・1em・2em・改行禁止スペース |
+| D7 | 詰め物（伸びる空白） | `\hfill` `\vfill` `\dotfill` `\hrulefill` | 行内・ページ内の残りを埋める。目次風の点線や罫線に |
+| D8 | 揃え・引用 | `\centering` / `center` `flushleft` `flushright` 環境<br>`quote` `quotation` | `\centering` は宣言形（環境より余計な空きが出ない）、引用は quote 系 |
+| D9 | エスケープが要る文字 | `\# \$ \% \& \_ \{ \}`<br>`\textbackslash` `\textasciitilde` `\textasciicircum` | `\` `~` `^` はバックスラッシュ単体では書けず専用命令を使う |
+| D10 | 引用符とダッシュ | `` `シングル' `` `` ``ダブル'' ``<br>`-`(ハイフン) `--`(範囲) `---`(ダッシュ) | 欧文の引用符は開きがバッククォート。`"` 直打ちは使わない |
+| D11 | 記号 | `\ldots` `\S` `\dag` `\ddag` `\copyright`<br>`\textdegree` `\textregistered` | 三点リーダ／節記号／ダガー／コピーライト／度／登録商標 |
 
-**計 12 項目**
+**計 11 項目**
 
 ---
 
@@ -177,23 +167,22 @@
 | G4 | 幅の基準 | `\linewidth` `\textwidth` `\columnwidth` | 2 段組や minipage の中では `\linewidth` が安全 |
 | G5 | [図] 画像の探索パス | `\graphicspath{{./figs/}}` | 末尾のスラッシュと二重波括弧に注意 |
 | G6 | [図] dvipdfmx で使える画像 | PDF / EPS / JPEG / PNG | ベクタは PDF 推奨。拡張子は省略しても良い |
-| G7 | [図] バウンディングボックス | `extractbb fig.png` → `fig.xbb` | JPEG/PNG はサイズ情報が要る。TeX Live では自動生成が有効なことが多い |
-| G8 | [図] 図を横に並べる | `\begin{subfigure}{0.48\linewidth}`<br>`… \subcaption{(a)}\label{fig:a}`<br>`\end{subfigure}` | `subcaption` パッケージ。参照は `\subref{fig:a}` |
-| G9 | キャプションの位置 | 図 = `\includegraphics` の**下**<br>表 = `tabular` の**上** | 和文の組版作法。`\caption` を書く位置で決まる |
+| G7 | [図] 図を横に並べる | `\begin{subfigure}{0.48\linewidth}`<br>`… \subcaption{(a)}\label{fig:a}`<br>`\end{subfigure}` | `subcaption` パッケージ。参照は `\subref{fig:a}` |
+| G8 | キャプションの位置 | 図 = `\includegraphics` の**下**<br>表 = `tabular` の**上** | 和文の組版作法。`\caption` を書く位置で決まる |
 
 ### 表
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| G10 | [表] 表の基本形 | `\begin{table}[htbp]`<br>`\centering`<br>`\caption{説明}\label{tab:x}`<br>`\begin{tabular}{lcr} … \end{tabular}`<br>`\end{table}` | `table` が浮動体、`tabular` が中身。キャプションは先に書く |
-| G11 | [表] 列指定 | `l` `c` `r` `p{30mm}` `|` `@{}` `*{3}{c}` | 左／中央／右／折り返し幅指定／縦罫線／列間の空き指定／繰り返し |
-| G12 | [表] セルと行 | `A & B & C \\` | `&` で列区切り、`\\` で行末 |
-| G13 | [表] 罫線（標準） | `\hline` / `\cline{2-3}` | 全幅の横罫／2〜3 列目だけの横罫 |
-| G14 | [表] 罫線（booktabs） | `\toprule` `\midrule` `\bottomrule` `\cmidrule{2-3}` | 太さが整った 3 本線。**縦罫線は使わない**のが作法 |
-| G15 | [表] セルの結合 | `\multicolumn{2}{c}{見出し}`<br>`\multirow{2}{*}{縦結合}` | 横結合は標準、縦結合は `multirow` パッケージ |
-| G16 | [表] 幅を指定する表 | `\begin{tabularx}{\linewidth}{lXr}`<br>`… \end{tabularx}` | `X` 列が残り幅を自動で吸収する |
+| G9 | [表] 表の基本形 | `\begin{table}[htbp]`<br>`\centering`<br>`\caption{説明}\label{tab:x}`<br>`\begin{tabular}{lcr} … \end{tabular}`<br>`\end{table}` | `table` が浮動体、`tabular` が中身。キャプションは先に書く |
+| G10 | [表] 列指定 | `l` `c` `r` `p{30mm}` `|` `@{}` `*{3}{c}` | 左／中央／右／折り返し幅指定／縦罫線／列間の空き指定／繰り返し |
+| G11 | [表] セルと行 | `A & B & C \\` | `&` で列区切り、`\\` で行末 |
+| G12 | [表] 罫線（標準） | `\hline` / `\cline{2-3}` | 全幅の横罫／2〜3 列目だけの横罫 |
+| G13 | [表] 罫線（booktabs） | `\toprule` `\midrule` `\bottomrule` `\cmidrule{2-3}` | 太さが整った 3 本線。**縦罫線は使わない**のが作法 |
+| G14 | [表] セルの結合 | `\multicolumn{2}{c}{見出し}`<br>`\multirow{2}{*}{縦結合}` | 横結合は標準、縦結合は `multirow` パッケージ |
+| G15 | [表] 幅を指定する表 | `\begin{tabularx}{\linewidth}{lXr}`<br>`… \end{tabularx}` | `X` 列が残り幅を自動で吸収する |
 
-**計 16 項目**
+**計 15 項目**
 
 ---
 
@@ -212,52 +201,51 @@
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H5 | 手書きの文献リスト | `\begin{thebibliography}{9}`<br>`\bibitem{key} 著者, 書名, 出版社, 2024.`<br>`\end{thebibliography}` → `\cite{key}` | `{9}` は番号の最大桁幅の目安 |
-| H6 | BibTeX | `\bibliographystyle{junsrt}`<br>`\bibliography{ref}` | 処理は **`upbibtex`**（`bibtex` や `pbibtex` ではない） |
-| H7 | 日本語向け文献スタイル | `junsrt`（引用順）`jplain` `jalpha` `jabbrv` | `junsrt` は出現順に番号を振る。和文論文で最も使われる |
-| H8 | natbib | `\usepackage{natbib}`<br>`\citep{key}` `\citet{key}` | 括弧付き引用／著者名を本文に出す引用 |
-| H9 | 索引 | `\usepackage{makeidx}` `\makeindex`<br>`\index{項目}` `\printindex` | 処理は **`upmendex`**（日本語索引の読み仮名に対応） |
+| H5 | BibTeX | `\bibliographystyle{junsrt}`<br>`\bibliography{ref}` | 処理は **`upbibtex`**（`bibtex` や `pbibtex` ではない） |
+| H6 | 日本語向け文献スタイル | `junsrt`（引用順）`jplain` `jalpha` `jabbrv` | `junsrt` は出現順に番号を振る。和文論文で最も使われる |
+| H7 | natbib | `\usepackage{natbib}`<br>`\citep{key}` `\citet{key}` | 括弧付き引用／著者名を本文に出す引用 |
+| H8 | 索引 | `\usepackage{makeidx}` `\makeindex`<br>`\index{項目}` `\printindex` | 処理は **`upmendex`**（日本語索引の読み仮名に対応） |
 
 ### ソースコード
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H10 | そのまま出す（インライン） | `\verb|printf("%d", n);|` | 区切り文字は中身に出てこない記号なら何でも良い |
-| H11 | そのまま出す（ブロック） | `\begin{verbatim} … \end{verbatim}` | 整形なしで等幅出力。中で命令は効かない |
-| H12 | listings の設定 | `\lstset{basicstyle=\ttfamily\small,`<br>`frame=single, numbers=left,`<br>`breaklines=true, language=C}` | 枠・行番号・自動折り返し・言語指定 |
-| H13 | listings の使用 | `\begin{lstlisting} … \end{lstlisting}`<br>`\lstinputlisting{code.c}` | 直書きと外部ファイル読み込み |
-| H14 | 日本語を含むコード | `\usepackage{jvlisting}` | `listings` 単体では和文が化ける。`jvlisting` は jlisting の後継 |
+| H9 | そのまま出す（インライン） | `\verb|printf("%d", n);|` | 区切り文字は中身に出てこない記号なら何でも良い |
+| H10 | そのまま出す（ブロック） | `\begin{verbatim} … \end{verbatim}` | 整形なしで等幅出力。中で命令は効かない |
+| H11 | listings の設定 | `\lstset{basicstyle=\ttfamily\small,`<br>`frame=single, numbers=left,`<br>`breaklines=true, language=C}` | 枠・行番号・自動折り返し・言語指定 |
+| H12 | listings の使用 | `\begin{lstlisting} … \end{lstlisting}`<br>`\lstinputlisting{code.c}` | 直書きと外部ファイル読み込み |
+| H13 | 日本語を含むコード | `\usepackage{jvlisting}` | `listings` 単体では和文が化ける。`jvlisting` は jlisting の後継 |
 
 ### 日本語組版
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H15 | 文字コード | `\usepackage[utf8]{inputenc}` ← 不要<br>`\usepackage[T1]{fontenc}` ← 不要 | upLaTeX は内部 Unicode で UTF-8 がそのまま通る。pdfLaTeX 用のこれらを混ぜると壊れる |
-| H16 | 和欧文間の空き | `\xkanjiskip=.25zw plus 1pt minus 1pt`<br>`\kanjiskip=0pt plus .1zw` | 和文と欧文の間／和文同士の間の空き。`\inhibitglue` で局所的に抑止。`zw` は全角幅の単位（`\zw` という命令は無い） |
-| H17 | ルビ | `\usepackage{pxrubrica}`<br>`\ruby{漢字}{かん\|じ}`（モノルビ）<br>`\ruby[g]{漢字}{かんじ}`（グループルビ） | ルビ側を `\|` で区切って各文字に対応させる。`[g]` は全体に 1 つ |
-| H18 | 縦書き | `\documentclass[uplatex,dvipdfmx,tate,paper=a4]{jlreq}`<br>`\tate` / `\yoko` | jlreq は `tate` オプションで縦組（旧来のクラスなら `utarticle`）。`\tate` `\yoko` での切替はページ先頭か箱の中（`plext` の `\parbox<t>{}`）でのみ可 |
-| H19 | 多ウェイト和文 | `\usepackage[deluxe]{otf}`<br>`\ajMaru{1}` `\ajKakko{1}` `\UTF{9DD7}` `\CID{1481}` | 細字・中字・太字を使い分けられる。`\aj…` 系で丸数字・括弧数字、`\UTF` `\CID` で異体字。（`\ajLabel` は引数の取り方が特殊なので `\ajMaru` 系を推奨） |
+| H14 | 文字コード | `\usepackage[utf8]{inputenc}` ← 不要<br>`\usepackage[T1]{fontenc}` ← 不要 | upLaTeX は内部 Unicode で UTF-8 がそのまま通る。pdfLaTeX 用のこれらを混ぜると壊れる |
+| H15 | 和欧文間の空き | `\xkanjiskip=.25zw plus 1pt minus 1pt`<br>`\kanjiskip=0pt plus .1zw` | 和文と欧文の間／和文同士の間の空き。`\inhibitglue` で局所的に抑止。`zw` は全角幅の単位（`\zw` という命令は無い） |
+| H16 | ルビ | `\usepackage{pxrubrica}`<br>`\ruby{漢字}{かん\|じ}`（モノルビ）<br>`\ruby[g]{漢字}{かんじ}`（グループルビ） | ルビ側を `\|` で区切って各文字に対応させる。`[g]` は全体に 1 つ |
+| H17 | 縦書き | `\documentclass[uplatex,dvipdfmx,tate,paper=a4]{jlreq}`<br>`\tate` / `\yoko` | jlreq は `tate` オプションで縦組（旧来のクラスなら `utarticle`）。`\tate` `\yoko` での切替はページ先頭か箱の中（`plext` の `\parbox<t>{}`）でのみ可 |
+| H18 | 多ウェイト和文 | `\usepackage[deluxe]{otf}`<br>`\ajMaru{1}` `\ajKakko{1}` `\UTF{9DD7}` `\CID{1481}` | 細字・中字・太字を使い分けられる。`\aj…` 系で丸数字・括弧数字、`\UTF` `\CID` で異体字。（`\ajLabel` は引数の取り方が特殊なので `\ajMaru` 系を推奨） |
 
 ### トラブルシューティング
 
 | # | 症状 | 対処 | 一言説明 |
 |---|---|---|---|
-| H20 | Overfull \hbox | `\sloppy` / `\-` / `\raggedright` | 行が右にはみ出す。単語間を緩める／分割位置を教える／右を揃えない |
-| H21 | Undefined control sequence | パッケージの読み込み漏れ・綴り間違い | ログの行番号の直前を見る |
-| H22 | 目次・図表番号が古い | `latexmk main.tex` | 目次やページ番号は 2〜3 回回さないと揃わない。`latexmk` が必要回数を判断する |
-| H23 | 画像が出ない・ずれる | `dvipdfmx` オプション不一致／BB 不足 | ドライバをクラスオプションで統一、`extractbb` で `.xbb` を作る |
-| H24 | しおりが文字化け | `\usepackage{pxjahyper}` を `hyperref` の後に | upLaTeX + hyperref + dvipdfmx の定番対策 |
-| H25 | .aux 破損・原因不明のエラー | `latexmk -C` 後に再コンパイル | 中間ファイルを全部消してやり直す |
+| H19 | Overfull \hbox | `\sloppy` / `\-` / `\raggedright` | 行が右にはみ出す。単語間を緩める／分割位置を教える／右を揃えない |
+| H20 | Undefined control sequence | パッケージの読み込み漏れ・綴り間違い | ログの行番号の直前を見る |
+| H21 | 目次・図表番号が古い | `latexmk main.tex` | 目次やページ番号は 2〜3 回回さないと揃わない。`latexmk` が必要回数を判断する |
+| H22 | 画像が出ない・ずれる | `dvipdfmx` オプション不一致／BB 不足 | ドライバをクラスオプションで統一、`extractbb` で `.xbb` を作る |
+| H23 | しおりが文字化け | `\usepackage{pxjahyper}` を `hyperref` の後に | upLaTeX + hyperref + dvipdfmx の定番対策 |
+| H24 | .aux 破損・原因不明のエラー | `latexmk -C` 後に再コンパイル | 中間ファイルを全部消してやり直す |
 
 ### 自作マクロ（最小限）
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H26 | 引数なしマクロ | `\newcommand{\R}{\mathbb{R}}` | 既存の名前と衝突するとエラーになる |
-| H27 | 引数付きマクロ | `\newcommand{\abs}[1]{\left|#1\right|}` | `[1]` が引数の個数、`#1` が 1 番目の引数 |
-| H28 | 再定義と演算子定義 | `\renewcommand{\labelitemi}{\textbullet}`<br>`\DeclareMathOperator{\argmax}{arg\,max}` | 既存命令の上書き／立体の新しい数式演算子 |
+| H25 | 引数なしマクロ | `\newcommand{\R}{\mathbb{R}}` | 既存の名前と衝突するとエラーになる |
+| H26 | 引数付きマクロ | `\newcommand{\abs}[1]{\left|#1\right|}` | `[1]` が引数の個数、`#1` が 1 番目の引数 |
+| H27 | 再定義と演算子定義 | `\renewcommand{\labelitemi}{\textbullet}`<br>`\DeclareMathOperator{\argmax}{arg\,max}` | 既存命令の上書き／立体の新しい数式演算子 |
 
-**計 28 項目**
+**計 27 項目**
 
 ---
 
@@ -265,18 +253,17 @@
 
 | カテゴリ | 項目数 |
 |---|---|
-| A 土台とコンパイル | 6 |
-| B 文書クラスとプリアンブル | 21 |
+| A 土台とコンパイル | 5 |
+| B 文書クラスとプリアンブル | 13 |
 | C 文書構造と見出し | 10 |
-| D 文字装飾・段落・特殊文字 | 12 |
+| D 文字装飾・段落・特殊文字 | 11 |
 | E 箇条書き | 8 |
 | F 数式 | 23 |
-| G 図・表 | 16 |
-| H 参照・文献・コード・日本語・トラブル | 28 |
-| **合計** | **124** |
+| G 図・表 | 15 |
+| H 参照・文献・コード・日本語・トラブル | 27 |
+| **合計** | **112** |
 
-各カテゴリの箇条書きを 1 カード = 1 トピックに分解した結果、合計 124 枚になっている
-（**内容の取捨選択はしていない**）。
+各カテゴリの箇条書きを 1 カード = 1 トピックに分解し、重複・陳腐化した項目を整理した結果、合計 112 枚になっている。
 
 ---
 

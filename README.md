@@ -9,7 +9,7 @@
 | C言語 | `c_lang_cheatsheet_light.html` | 3ページ・47カード・5段組 |
 | Node.js Webアプリ開発 | `node_cheatsheet_light.html` | 4ページ・53カード・5段組 |
 | Markdown（GitHub）と Mermaid | `markdown_cheatsheet_light.html` | 6ページ・58カード・5段組 |
-| upLaTeX | `tex_cheatsheet_light.html` | 3ページ・124カード・5段組 |
+| upLaTeX | `tex_cheatsheet_light.html` | 3ページ・112カード・5段組 |
 
 いずれも外部 CDN を参照しない単一ファイルです。ブラウザで開いてそのまま印刷できます。
 
@@ -63,8 +63,8 @@ Mermaid は、GitHub の描画器が mermaid **v12.2.0** であることを ```m
 
 **upLaTeX**（upLaTeX + dvipdfmx / TeX Live 2024 を想定。文書クラスは jlreq を既定とする）
 
-1. 土台とプリアンブル（土台とコンパイル / 文書クラスとプリアンブル / 文書構造と見出し / 文字装飾・段落・特殊文字）
-2. 本文を組む（文字装飾・段落・特殊文字の続き / 箇条書き / 数式 / 図・表）
+1. 土台とプリアンブル（土台とコンパイル / 文書クラスとプリアンブル / 文書構造と見出し / 文字装飾・段落・特殊文字 / 箇条書き）
+2. 本文を組む（箇条書きの続き / 数式 / 図・表）
 3. 仕上げと引くための1枚（図・表の続き / 相互参照・脚注 / 参考文献 / ソースコード / 日本語組版 / トラブル対処 / 自作マクロ）
 
 pdfLaTeX / LuaLaTeX 固有の書き方（`\usepackage[utf8]{inputenc}` など）は意図的に載せていません。収録項目の一覧は `tex_plan.md` にあります。
