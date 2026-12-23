@@ -1,10 +1,10 @@
 # チートシート
 
-授業で配布する印刷教材です。macOS の操作と C言語の文法を A4横 3 枚に、upLaTeX の組版と Node.js による Web アプリ開発を A4横 4 枚に、Markdown の書き方と Mermaid の図を A4横 6 枚にまとめています。
+授業で配布する印刷教材です。C言語の文法を A4横 3 枚に、macOS の操作と upLaTeX の組版と Node.js による Web アプリ開発を A4横 4 枚に、Markdown の書き方と Mermaid の図を A4横 6 枚にまとめています。
 
 | シート | 出力ファイル | 構成 |
 | --- | --- | --- |
-| macOS ショートカット（ライト） | `macos_cheatsheet_light.html` | 3ページ・34カード・5段組 |
+| macOS ショートカット（ライト） | `macos_cheatsheet_light.html` | 4ページ・39カード・5段組 |
 | macOS ショートカット（ダーク） | `macos_cheatsheet.html` | 同上（配色のみ違う） |
 | C言語 | `c_lang_cheatsheet_light.html` | 3ページ・47カード・5段組 |
 | Node.js Webアプリ開発 | `node_cheatsheet_light.html` | 4ページ・53カード・5段組 |
@@ -23,7 +23,7 @@
 - 余白: **なし**（`@page{size:A4 landscape;margin:7mm}` で内側に余白を確保済み）
 - **背景のグラフィック: オン**（カテゴリの色帯が出ません）
 
-枚数はシートごとに違います。macOS・C言語 が **A4横 3 ページ**、upLaTeX・Node.js が **A4横 4 ページ**、Markdown が **A4横 6 ページ**です。
+枚数はシートごとに違います。C言語 が **A4横 3 ページ**、macOS・upLaTeX・Node.js が **A4横 4 ページ**、Markdown が **A4横 6 ページ**です。
 
 配布用は `macos_cheatsheet_light.html` と `c_lang_cheatsheet_light.html` と `node_cheatsheet_light.html` と `markdown_cheatsheet_light.html` と `tex_cheatsheet_light.html` を使ってください。`macos_cheatsheet.html` は画面で見るためのダーク版です。
 
@@ -31,9 +31,10 @@
 
 **macOS**
 
-1. 毎日使う基本操作（基本操作 / アプリ・ウィンドウ・システム / Finder・スクリーンショット / 日本語入力・アクセシビリティ / ブラウザ）
-2. トラックパッドとターミナル（ジェスチャ / キー操作 / 基本コマンド）
-3. 記号とアプリのインストール
+1. 毎日使う基本操作（基本操作 / アプリ・ウィンドウ・システム / Finder・スクリーンショット）
+2. 入力とジェスチャ（日本語入力・キーボード / ブラウザ / トラックパッド / ターミナルのキー操作・パスの読み方）
+3. ターミナルのコマンド（基本コマンド / プロセスとポート / Xcode Command Line Tools）
+4. 記号とアプリのインストール
 
 **C言語**
 
@@ -107,7 +108,7 @@ Node.js の標準モジュール（`fs` / `path`）しか使っていないの�
 各スクリプトの `CARDS` 配列を編集します（`tex_cheatsheet_light.html` と `index.html` は HTML を直接編集します）。
 
 - カードの追加・削除をしたら、**`SPLIT`（各ページに載せるカード枚数）も更新する**こと。合計がカード数と一致しないとビルドが例外で止まります。
-  - macOS: `SPLIT = [13, 9, 12]`
+  - macOS: `SPLIT = [12, 10, 6, 11]`
   - C言語: `SPLIT = [13, 16, 18]`
   - Node.js: `SPLIT = [14, 14, 12, 13]`
   - Markdown: `SPLIT = [13, 12, 10, 7, 8, 8]`（p2 の最後に「H Mermaid とフローチャート」の1枚目、p3・p5・p6 の先頭はそれぞれ H・I・J の「（続き）」）
@@ -123,7 +124,7 @@ Node.js の標準モジュール（`fs` / `path`）しか使っていないの�
 **紙面に余裕がほとんどありません。** 1行足しただけで段からあふれます。
 
 - C言語 1ページ目: 余白 **約 5.0mm**
-- macOS 3ページ目の第1段: 余白 **約 4.9mm**
+- macOS 1ページ目の第5段: 余白 **約 31.9mm**（各ページの最小余白は p1 31.9 / p2 60.8 / p3 48.5 / p4 32.2mm。4ページ化で余裕ができた）
 - Node.js 3ページ目の第2段: 余白 **約 5.7mm**（各ページの最小余白は p1 8.5 / p2 8.6 / p3 5.7 / p4 10.5mm）
 - Markdown 2ページ目の第3段: 余白 **約 6.0mm**（各ページの最小余白は p1 11.8 / p2 6.0 / p3 14.4 / p4 9.3 / p5 6.6 / p6 14.8mm）
 
