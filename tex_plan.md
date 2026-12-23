@@ -152,7 +152,7 @@
 | F11 | 大型演算子 | `\sum_{i=1}^{n}` `\prod_{i=1}^{n}` `\int_a^b`<br>`\iint` `\oint` `\lim_{x\to 0}` `\max_{i}` | インラインでは上下に付かない。`\limits` で強制できる |
 | F12 | 括弧の自動伸縮 | `\left( … \right)` `\left\{ … \right.`<br>`\bigl \Bigl \biggl \Biggl` | `\right.` は閉じ括弧なし。手動サイズは `\bigl` 系 |
 | F13 | 括弧・絶対値の種類 | `\langle x \rangle` `\lvert x \rvert`<br>`\lVert x \rVert` `\lfloor \rfloor \lceil \rceil` | 山括弧／絶対値／ノルム／床・天井 |
-| F14 | 関数名（立体） | `\sin \cos \tan \log \ln \exp`<br>`\max \min \arg \det \dim \gcd` | 自前にないものは `\operatorname{sgn}` で作る |
+| F14 | 関数名（立体） | `\sin \cos \tan \log \ln \exp`<br>`\max \min \arg \det \dim \gcd` | 用意されていない関数名は `\operatorname{sgn}` のように自分で作る。立体で組まれ、前後の空きも関数名として扱われる |
 | F15 | 演算子・関係子 | `\cdot \times \div \pm \mp \leq \geq \neq \approx`<br>`\simeq \equiv \sim \propto \ll \gg \in \notin`<br>`\subset \subseteq \cup \cap \setminus \emptyset`<br>`\forall \exists \neg \land \lor \infty \partial \nabla`<br>`\to \mapsto \Rightarrow \Leftrightarrow \therefore` | 1 カードにミニグリッドでまとめる |
 | F16 | ギリシャ文字（小文字） | `\alpha \beta \gamma \delta \epsilon \varepsilon \zeta`<br>`\eta \theta \vartheta \iota \kappa \lambda \mu \nu \xi`<br>`\pi \rho \sigma \tau \upsilon \phi \varphi \chi \psi \omega` | o（オミクロン）はラテン文字の `o` を使う |
 | F17 | ギリシャ文字（大文字） | `\Gamma \Delta \Theta \Lambda \Xi \Pi`<br>`\Sigma \Upsilon \Phi \Psi \Omega` | 大文字は既定で立体。斜体にするなら `\varGamma` 系（amsmath） |
