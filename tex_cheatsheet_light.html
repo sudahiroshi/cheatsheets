@@ -169,23 +169,37 @@ draft  fleqn  leqno</div><div class="cd">2段組／表題別ページ／横置�
 <div class="card cD"><div class="ct">揃え・引用</div><div class="cc">\centering
 center / flushleft / flushright
 quote / quotation</div><div class="cd">\centering は宣言形（環境より余計な空きが出ない）</div></div>
-<div class="card cD"><div class="ct">エスケープが要る文字</div><div class="cg"><span>\#</span><span>\$</span><span>\%</span><span>\&amp;</span><span>\_</span><span>\{</span><span>\}</span><span>\textbackslash</span><span>\textasciitilde</span><span>\textasciicircum</span></div><div class="cd">\ ~ ^ はバックスラッシュ単体では書けず専用命令を使う</div></div>
+<div class="card cD"><div class="ct">そのまま打てない 10 文字</div><div class="sy"><span><i>#</i><em>\#</em></span><span><i>$</i><em>\$</em></span><span><i>%</i><em>\%</em></span><span><i>&amp;</i><em>\&amp;</em></span><span><i>_</i><em>\_</em></span><span><i>{</i><em>\{</em></span><span><i>}</i><em>\}</em></span><span><i>~</i><em>\textasciitilde</em></span><span><i>^</i><em>\textasciicircum</em></span><span><i>\</i><em>\textbackslash</em></span></div><div class="cd">この 10 文字は打つと別の意味になる。\ は \\ ではなく \textbackslash（\\ は改行）</div></div>
+<div class="card cD"><div class="ct">\ ~ ^ は本文と数式で違う</div><div class="cc">本文  \textbackslash  \textasciitilde  \textasciicircum
+数式  \backslash      \sim             \hat{x}</div><div class="cd">数式モードでは別の命令。\verb|\ ~ ^| ならどちらでもそのまま出せる</div></div>
+<div class="card cD"><div class="ct">% _ &amp; の落とし穴</div><div class="cc">50\%        % ← 行末の % から後ろはコメント
+file\_name.txt
+A \&amp; B      % 表の中の &amp; は列区切り</div><div class="cd">% のエスケープ漏れはその行の残りが消えるだけでエラーにならず気づきにくい</div></div>
+<div class="card cD"><div class="ct">ファイル名・URL・パス</div><div class="cc">\url{https://example.com/a_b~c}
+\path{~/work/data_1.csv}
+\verb|data_1.csv|</div><div class="cd">url パッケージ。_ ~ # % を含む文字列をエスケープせず書ける。\verb の区切りは { } 以外の記号</div></div>
 <div class="card cD"><div class="ct">引用符とダッシュ</div><div class="cc">`シングル'    ``ダブル''
--  --  ---</div><div class="cd">欧文の引用符は開きがバッククォート。" の直打ちは使わない。- は連字符、-- は範囲、--- はダッシュ</div></div>
-<div class="card cD"><div class="ct">記号</div><div class="cg"><span>\ldots</span><span>\S</span><span>\dag</span><span>\ddag</span><span>\copyright</span><span>\textdegree</span><span>\textregistered</span></div><div class="cd">三点リーダ／節記号／ダガー／コピーライト／度／登録商標</div></div>
+-  --  ---</div><div class="cd">欧文の引用符は開きがバッククォート。" の直打ちは使わない。- は連字符、-- は範囲、--- はダッシュ</div></div></div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>1 / 4</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
+<div class="grid">
+<div class="sec sD"><b>D</b>文字装飾・段落・特殊文字（続き）</div>
+<div class="card cD"><div class="ct">本文で使う記号</div><div class="sy"><span><i>|</i><em>\textbar</em></span><span><i>&lt;</i><em>\textless</em></span><span><i>&gt;</i><em>\textgreater</em></span><span><i>•</i><em>\textbullet</em></span><span><i>…</i><em>\ldots</em></span><span><i>§</i><em>\S</em></span><span><i>¶</i><em>\P</em></span><span><i>†</i><em>\dag</em></span><span><i>‡</i><em>\ddag</em></span><span><i>©</i><em>\copyright</em></span><span><i>®</i><em>\textregistered</em></span><span><i>™</i><em>\texttrademark</em></span><span><i>°</i><em>\textdegree</em></span><span><i>±</i><em>\textpm</em></span><span><i>×</i><em>\texttimes</em></span><span><i>÷</i><em>\textdiv</em></span><span><i>€</i><em>\texteuro</em></span><span><i>¥</i><em>\textyen</em></span><span><i>‰</i><em>\textperthousand</em></span></div><div class="cd">数式モードに入らずに出せる。± × ÷ は数式なら \pm \times \div</div></div>
+<div class="card cD"><div class="ct">アクセント付きの欧文字</div><div class="cc">é ü ñ ç ß     ← そのまま書ける
+\'e  \"u  \~n  \c{c}  \ss</div><div class="cd">upLaTeX は UTF-8 がそのまま通る。コマンド形は古い環境やログを読むときの保険</div></div>
+<div class="card cD"><div class="ct">行頭の [ ] に注意</div><div class="cc">\\ {[}1{]} …
+\item[{[注]}]</div><div class="cd">\\ や \item の直後の [ ] はオプション扱いになる。{ } で囲むと文字として出る</div></div>
+<div class="card cD"><div class="ct">全角文字の落とし穴</div><div class="cc">全角スペース　全角英数ＡＢＣ
+〜（U+301C / U+FF5E）  −（U+2212）</div><div class="cd">和文の中では見分けにくいが、妙な空き・数式のエラー・コードの不一致の原因になる</div></div>
 <div class="sec sE"><b>E</b>箇条書き</div>
 <div class="card cE"><div class="ct">3 つの基本環境</div><div class="cc">\begin{itemize} \item … \end{itemize}
 enumerate（番号）  description（語句）</div><div class="cd">記号／番号／用語リストの 3 種</div></div>
 <div class="card cE"><div class="ct">項目とラベル</div><div class="cc">\item 本文
 \item[→] 本文
 \item[用語] 説明</div><div class="cd">[ ] でラベルを上書き。description では見出し語になる</div></div>
-<div class="card cE"><div class="ct">ネスト</div><div class="cc">入れ子は 4 段階まで</div><div class="cd">記号・番号は段ごとに自動で変化（•／–／*／· と 1. (a) i. A.）</div></div></div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>1 / 4</span></div>
-</div>
-<div class="page">
-<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
-<div class="grid">
-<div class="sec sE"><b>E</b>箇条書き（続き）</div>
+<div class="card cE"><div class="ct">ネスト</div><div class="cc">入れ子は 4 段階まで</div><div class="cd">記号・番号は段ごとに自動で変化（•／–／*／· と 1. (a) i. A.）</div></div>
 <div class="card cE"><div class="ct">enumitem で書式指定</div><div class="cc">\begin{enumerate}[label=(\arabic*),%
   leftmargin=*, itemsep=0pt, topsep=0pt]</div><div class="cd">ラベル書式と上下左右の空きをその場で指定</div></div>
 <div class="card cE"><div class="ct">ラベル書式</div><div class="cc">label=\alph*   label=\Roman*   label=\arabic*</div><div class="cd">a,b,c ／ I,II,III ／ 1,2,3。* がカウンタの位置</div></div>
@@ -249,7 +263,13 @@ Vmatrix‖ ‖  matrix(括弧なし)  array</div><div class="cd">array だけ列
 p（独立ページ）  !（制約緩和）</div><div class="cd">[H]（絶対ここ）は float パッケージが必要</div></div>
 <div class="card cG"><div class="ct">[図] includegraphics オプション</div><div class="cc">width=   height=   scale=   angle=
 trim=10 20 10 20, clip
-keepaspectratio</div><div class="cd">trim は左下右上の順に切り取り。clip を付けないと効かない</div></div>
+keepaspectratio</div><div class="cd">trim は左下右上の順に切り取り。clip を付けないと効かない</div></div></div>
+<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>2 / 4</span></div>
+</div>
+<div class="page">
+<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
+<div class="grid">
+<div class="sec sG"><b>G</b>図・表（続き）</div>
 <div class="card cG"><div class="ct">幅の基準</div><div class="cc">\linewidth   \textwidth   \columnwidth</div><div class="cd">2 段組や minipage の中では \linewidth が安全</div></div>
 <div class="card cG"><div class="ct">[図] 画像の探索パス</div><div class="cc">\graphicspath{{./figs/}}</div><div class="cd">末尾のスラッシュと二重波括弧に注意</div></div>
 <div class="card cG"><div class="ct">[図] dvipdfmx で使える画像</div><div class="cc">PDF / EPS / JPEG / PNG</div><div class="cd">ベクタは PDF 推奨。拡張子は省略しても良い</div></div>
@@ -267,13 +287,7 @@ keepaspectratio</div><div class="cd">trim は左下右上の順に切り取り�
 <div class="card cG"><div class="ct">[表] 列指定</div><div class="cg"><span>l</span><span>c</span><span>r</span><span>p{30mm}</span><span>|</span><span>@{}</span><span>*{3}{c}</span></div><div class="cd">左／中央／右／折り返し幅指定／縦罫線／列間の空き指定／繰り返し</div></div>
 <div class="card cG"><div class="ct">[表] セルと行</div><div class="cc">A &amp; B &amp; C \\</div><div class="cd">&amp; で列区切り、\\ で行末</div></div>
 <div class="card cG"><div class="ct">[表] 罫線（標準）</div><div class="cc">\hline
-\cline{2-3}</div><div class="cd">全幅の横罫／2〜3 列目だけの横罫</div></div></div>
-<div class="foot"><span>ソースは UTF-8 ／ コンパイル: uplatex → dvipdfmx</span><span>2 / 4</span></div>
-</div>
-<div class="page">
-<div class="head slim"><div class="ttl"><b>upLaTeX チートシート</b><span>upLaTeX + dvipdfmx</span></div><div class="legend"><span class="lg lgA"><i></i>A 土台とコンパイル</span><span class="lg lgB"><i></i>B 文書クラスとプリアンブル</span><span class="lg lgC"><i></i>C 文書構造と見出し</span><span class="lg lgD"><i></i>D 文字装飾・段落・特殊文字</span><span class="lg lgE"><i></i>E 箇条書き</span><span class="lg lgF"><i></i>F 数式</span><span class="lg lgG"><i></i>G 図・表</span><span class="lg lgH"><i></i>H 参照・文献・コード・日本語・トラブル</span><span class="lg lgI"><i></i>I 数学記号の入力</span></div></div>
-<div class="grid">
-<div class="sec sG"><b>G</b>図・表（続き）</div>
+\cline{2-3}</div><div class="cd">全幅の横罫／2〜3 列目だけの横罫</div></div>
 <div class="card cG"><div class="ct">[表] 罫線（booktabs）</div><div class="cc">\toprule   \midrule   \bottomrule
 \cmidrule{2-3}</div><div class="cd">太さが整った 3 本線。縦罫線は使わないのが作法</div></div>
 <div class="card cG"><div class="ct">[表] セルの結合</div><div class="cc">\multicolumn{2}{c}{見出し}
