@@ -183,7 +183,7 @@
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
 | G9 | [表] 表の基本形 | `\begin{table}[htbp]`<br>`\centering`<br>`\caption{説明}\label{tab:x}`<br>`\begin{tabular}{lcr} … \end{tabular}`<br>`\end{table}` | `table` が浮動体、`tabular` が中身。キャプションは先に書く |
-| G10 | [表] 列指定 | `l` `c` `r` `p{30mm}` `|` `@{}` `*{3}{c}` | 左／中央／右／折り返し幅指定／縦罫線／列間の空き指定／繰り返し |
+| G10 | [表] 列指定 | `l` `c` `r` `p{30mm}` `\|` `@{}` `*{3}{c}` | 左／中央／右／折り返し幅指定／縦罫線／列間の空き指定／繰り返し |
 | G11 | [表] セルと行 | `A & B & C \\` | `&` で列区切り、`\\` で行末 |
 | G12 | [表] 罫線（標準） | `\hline` / `\cline{2-3}` | 全幅の横罫／2〜3 列目だけの横罫 |
 | G13 | [表] 罫線（booktabs） | `\toprule` `\midrule` `\bottomrule` `\cmidrule{2-3}` | 太さが整った 3 本線。**縦罫線は使わない**のが作法 |
@@ -220,7 +220,7 @@
 
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
-| H10 | そのまま出す（インライン） | `\verb|printf("%d", n);|` | 区切り文字は中身に出てこない記号なら何でも良い |
+| H10 | そのまま出す（インライン） | `\verb\|printf("%d", n);\|` | 区切り文字は中身に出てこない記号なら何でも良い |
 | H11 | そのまま出す（ブロック） | `\begin{verbatim} … \end{verbatim}` | 整形なしで等幅出力。中で命令は効かない |
 | H12 | listings の設定 | `\lstset{basicstyle=\ttfamily\small,`<br>`frame=single, numbers=left,`<br>`breaklines=true, language=C}` | 枠・行番号・自動折り返し・言語指定 |
 | H13 | listings の使用 | `\begin{lstlisting} … \end{lstlisting}`<br>`\lstinputlisting{code.c}` | 直書きと外部ファイル読み込み |
@@ -253,7 +253,7 @@
 | # | 見出し | コマンド例 | 一言説明 |
 |---|---|---|---|
 | H27 | 引数なしマクロ | `\newcommand{\R}{\mathbb{R}}` | 既存の名前と衝突するとエラーになる |
-| H28 | 引数付きマクロ | `\newcommand{\abs}[1]{\left|#1\right|}` | `[1]` が引数の個数、`#1` が 1 番目の引数 |
+| H28 | 引数付きマクロ | `\newcommand{\abs}[1]{\left\|#1\right\|}` | `[1]` が引数の個数、`#1` が 1 番目の引数 |
 | H29 | 再定義と演算子定義 | `\renewcommand{\labelitemi}{\textbullet}`<br>`\DeclareMathOperator{\argmax}{arg\,max}` | 既存命令の上書き／立体の新しい数式演算子 |
 
 **計 29 項目**
